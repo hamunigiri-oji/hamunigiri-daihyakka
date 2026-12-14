@@ -132,7 +132,7 @@ return `<!doctype html>
 <link rel="icon" type="image/png" href="../images/favicon-192.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 ${jsonLd(p)}
-<link rel="stylesheet" href="../styles.css?v=20261214q">
+<link rel="stylesheet" href="../styles.css?v=20261214r">
 </head>
 <body>
 <header class="site-header">
@@ -141,7 +141,7 @@ ${jsonLd(p)}
 <span><b>はむにぎり大百科</b><small>THE HAMUNIGIRI GUIDE</small></span>
 </a>
 <nav aria-label="メインメニュー">
-<a href="../#database">図鑑</a><a href="../#news">発売・ニュース</a><a href="../#fashion">ぬい服</a><a href="../#shop">ショップ</a><a href="../#ai">AIに聞く</a><a href="../#about">このサイトについて</a>
+<a href="../#database">図鑑</a><a href="../#calendar">販売カレンダー</a><a href="../#fashion">ぬい服</a><a href="../#shop">ショップ</a><a href="../#ai">AIに聞く</a><a href="../#about">このサイトについて</a>
 </nav>
 </header>
 
@@ -171,7 +171,7 @@ ${related.length? ` <h2>関連商品</h2>
 <nav class="bottom-nav" aria-label="スマホ用メニュー">
 <a href="../#ai"><span aria-hidden="true">♡</span>AIに聞く</a>
 <a href="../#database"><span aria-hidden="true">▤</span>図鑑</a>
-<a href="../#news"><span aria-hidden="true">✿</span>発売情報</a>
+<a href="../#calendar"><span aria-hidden="true">✿</span>販売予定</a>
 <a href="../#trimming"><span aria-hidden="true">✂</span>トリミング</a>
 </nav>
 </body>

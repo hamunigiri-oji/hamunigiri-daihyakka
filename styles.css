@@ -232,3 +232,48 @@ nav a{font-size:13px;font-weight:600}
   .card-foot .price{font-size:16px}
   .brand-mark{width:34px;height:34px}
 }
+
+/* --- 需要コンテンツ拡充 2026-12-14 --- */
+.guide-hub{padding:28px max(8vw,24px) 8px}
+.guide-hub h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.02em}
+.guide-hub p{font-size:14px;color:var(--muted);margin:0 0 14px}
+.jump-chips{display:flex;gap:8px;flex-wrap:wrap}
+.jump-chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:700;color:#66563f;text-decoration:none}
+.jump-chips a:hover{background:#f5eee5}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.guide-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px}
+.guide-card h3{margin:0 0 8px;font-size:17px}
+.guide-card h4{margin:18px 0 8px;font-size:15px;border-left:4px solid #c9ad8a;padding-left:10px}
+.guide-card p,.guide-card li{font-size:14px;line-height:1.85;color:#5f5549}
+.guide-card ul,.guide-card ol{margin:8px 0;padding-left:1.3em}
+.guide-card a{color:#78664f;font-weight:700}
+.guide-lead{font-size:15px!important}
+.source-note{font-size:12px!important;color:var(--muted)!important;line-height:1.8!important;margin-top:16px}
+.source-note a{font-weight:700}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:#fff}
+.data-table th,.data-table td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;line-height:1.7}
+.data-table th{background:#f7f3eb;color:#66563f;white-space:nowrap}
+.data-table tr:last-child td{border-bottom:0}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.status-badge{font-size:11px;font-weight:800;border-radius:999px;padding:3px 11px;background:#f3eee6;color:#66563f}
+.status-受付中{background:#dce8d2;color:#43563a}
+.status-予定{background:#f3e3c8;color:#77572a}
+.status-終了{background:#e7e2da;color:#7a7165}
+.calendar-meta{font-size:13px!important;color:#66563f!important;background:#f7f3eb;border-radius:10px;padding:9px 12px;margin-top:10px!important}
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;padding:4px 18px}
+.faq-item summary{cursor:pointer;font-weight:800;font-size:15px;padding:14px 0;min-height:44px}
+.faq-item p{font-size:14px;line-height:1.85;color:#5f5549;margin:0 0 14px}
+.faq-item a{color:#78664f;font-weight:700}
+.birthday-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.birthday-card{background:#f7f3eb;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.birthday-card b{display:block;font-size:15px}
+.birthday-card span{font-size:13px;color:#78664f;font-weight:700}
+@media(max-width:700px){
+  .guide-hub{padding:22px 20px 4px}
+  .guide-grid{grid-template-columns:1fr}
+  .guide-card{padding:18px}
+  .birthday-grid{grid-template-columns:repeat(2,1fr)}
+  .data-table{min-width:520px}
+}
