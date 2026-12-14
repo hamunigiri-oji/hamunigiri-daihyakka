@@ -179,7 +179,7 @@ const upcoming = (calendarNews || []).filter((n) => n.status !== "終了")
 if (upcoming.length) {
 return "今後の販売・予約予定です（2026-12-14確認）。在庫は断定できません。\n" +
 upcoming.map((n) => `・${n.date} ${n.title}（購入制限：${n.limit || "未確認"}）`).join("\n") +
-"\n詳しくは販売カレンダーのページを見てください。\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/calendar受付終了・品切れのものもあります。";
+"\n詳しくは販売カレンダーのページを見てください。\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/calendar\n受付終了・品切れのものもあります。";
 }
 }
 if (has("誕生日")) return "公式SNSで確認できる誕生日は8種です（2026-12-14確認）。\n・おもち 10月10日／きなこ 7月5日／みたらし 3月4日／ごまきち 11月5日\n・おこめ 8月18日／こむぎ 9月23日／おそば 10月8日／くろまめ 9月6日\n・限定カラーやフレンズの誕生日は未確認です\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/characters";
