@@ -32,6 +32,7 @@ posing: { anchor: "#種類とメーカー表示価格", label: "[PR] 種類と�
 friends: { anchor: "#買える場所と発売予定", label: "[PR] 買える場所と発売予定はガイド記事へ" },
 limited: { anchor: "#買える場所と発売予定", label: "[PR] 買える場所と発売予定はガイド記事へ" },
 wear: { anchor: "#お手入れとトリミング", label: "[PR] お手入れとトリミングはガイド記事へ" },
+goods: { anchor: "", label: "[PR] 購入先の探し方はガイド記事へ" },
 };
 function purchaseBox(p) {
 const g = BLOG_GUIDES[p.category] || { anchor: "", label: "[PR] 購入先の探し方はガイド記事へ" };

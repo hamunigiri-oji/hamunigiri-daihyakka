@@ -5,6 +5,8 @@
 // D1未接続・失敗時は静的JSONフォールバック。
 
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
+// 静的JSONを更新したらこの版数を上げる。D1側の版数と違えば静的JSONで上書き同期する。
+const DATA_VERSION = "20261214l";
 
 const SYSTEM_PROMPT = `あなたは非公式ファンサイト「はむにぎり大百科」のAIアシスタントです。
 以下のルールを厳守してください。
@@ -13,7 +15,10 @@ const SYSTEM_PROMPT = `あなたは非公式ファンサイト「はむにぎり
 - 価格・発売日・販売状況はデータの表記どおりに答え、確認日を添えてください。
 - 「未確認」と書かれている項目は未確認であると明記してください。
 - 在庫があるとは断定しないでください。
-- 日本語で、簡潔に答えてください。`;
+- 日本語で、簡潔に答えてください。
+- 回答はスマホで読みやすく：結論を最初に1行、その後は「・」の箇条書きで短く。長文の段落にしないでください。
+- 「どこで買える？」等では、今買える・予約できる・発売予定のものを先頭に、受付終了・品切れは後ろに分けてください。
+- 箇条書きは最大8項目まで。多ければ代表例＋「ほかは図鑑で」と添えてください。`;
 
 async function loadStaticJson(env, request) {
 const origin = new URL(request.url).origin;
@@ -85,18 +90,21 @@ const SCHEMA_STATEMENTS = [
 // 既にデータがあれば何もしない。失敗時は例外を投げ、呼び出し側でJSONへフォールバック。
 async function ensureSeeded(env, request) {
 let count = 0;
+let version = null;
 try {
 const row = await env.DB.prepare("SELECT COUNT(*) AS c FROM products").first();
 count = row && typeof row.c === "number"? row.c: 0;
+const meta = await env.DB.prepare("SELECT value FROM meta WHERE key = 'data_version'").first();
+version = meta? meta.value: null;
 } catch (_) {
 count = 0; // テーブル未作成
 }
-if (count > 0) return;
+if (count > 0 && version === DATA_VERSION) return;
 const { products, news} = await loadStaticJson(env, request);
 if (!products.length) throw new Error("static products.json is empty");
 const statements = SCHEMA_STATEMENTS.map((sql) => env.DB.prepare(sql));
 const insertProduct = env.DB.prepare(
-"INSERT OR IGNORE INTO products (id,name,character,category,category_label,price,size,status,release,description,color,symbol,source,checked_at,related,seller,image,affiliate_url,image_note,illustration,url) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+"INSERT OR REPLACE INTO products (id,name,character,category,category_label,price,size,status,release,description,color,symbol,source,checked_at,related,seller,image,affiliate_url,image_note,illustration,url) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
 );
 for (const p of products) {
 statements.push(
@@ -111,13 +119,15 @@ p.affiliateUrl ?? null, p.imageNote ?? null, p.illustration ?? null, p.url ?? nu
 );
 }
 const insertNews = env.DB.prepare(
-"INSERT OR IGNORE INTO news (date,title,body,source,checked_at,url) VALUES (?,?,?,?,?,?)"
+"INSERT OR REPLACE INTO news (date,title,body,source,checked_at,url) VALUES (?,?,?,?,?,?)"
 );
 for (const n of news) {
 statements.push(
 insertNews.bind(n.date ?? null, n.title ?? null, n.body ?? null, n.source ?? null, n.checkedAt ?? null, n.url ?? null)
 );
 }
+statements.push(env.DB.prepare("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)"));
+statements.push(env.DB.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('data_version', ?)").bind(DATA_VERSION));
 await env.DB.batch(statements);
 }
 

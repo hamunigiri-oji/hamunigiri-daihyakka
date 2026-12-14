@@ -19,7 +19,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"はむにぎり大百科","url":"https://hamunigiri-daihyakka.taku19880210.workers.dev/","inLanguage":"ja","description":"はむにぎりの種類・定価・買える場所・発売予定・ぬい服をまとめた非公式ファンサイト。"}
 </script>
-<link rel="stylesheet" href="styles.css?v=20261214k">
+<link rel="stylesheet" href="styles.css?v=20261214l">
 </head>
 <body>
 <header class="site-header">
@@ -28,7 +28,7 @@
     <span><b>はむにぎり大百科</b><small>THE HAMUNIGIRI GUIDE</small></span>
   </a>
   <nav aria-label="メインメニュー">
-    <a href="#database">図鑑</a><a href="#news">発売・ニュース</a><a href="#fashion">ぬい服</a><a href="#shop">ショップ</a><a href="#ai">AIに聞く</a><a href="#about">このサイトについて</a>
+    <a href="#ai">AIに聞く</a><a href="#database">図鑑</a><a href="#news">発売・ニュース</a><a href="#fashion">ぬい服</a><a href="#shop">ショップ</a><a href="#about">このサイトについて</a>
   </nav>
 </header>
 
@@ -63,6 +63,21 @@
     </div>
   </section>
 
+  <section class="ai-panel" id="ai">
+    <div class="ai-head">
+      <p class="eyebrow">HAMUNIGIRI AI</p><h2>はむにぎりAIに聞く</h2>
+      <p>このサイトのデータベースにある情報だけで答えます。データにないことは「不明」と答えます。</p>
+      <div class="chips" id="aiChips"></div>
+    </div>
+    <div class="chat-box">
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" placeholder="例：定価はいくら？" aria-label="AIへの質問" autocomplete="off">
+        <button type="submit">聞く</button>
+      </form>
+    </div>
+  </section>
+
   <section class="quick-grid" aria-label="カテゴリー">
     <a class="quick-card" href="#database"><span>▤</span><b>キャラクター図鑑</b><small>全8色＋限定・フレンズ</small></a>
     <a class="quick-card" href="#news"><span>✿</span><b>販売・発売情報</b><small>出典・確認日付き</small></a>
@@ -83,6 +98,7 @@
       <button class="filter" data-filter="friends">フレンズ</button>
       <button class="filter" data-filter="limited">限定カラー</button>
       <button class="filter" data-filter="wear">ぬい服</button>
+      <button class="filter" data-filter="goods">グッズ</button>
     </div>
     <div class="product-grid" id="productGrid"><p class="empty-note" id="loadingNote">図鑑を読み込んでいます…</p></div>
     <p class="empty-note" id="emptyNote" hidden>該当する商品がありません。キーワードを変えてみてください。</p>
@@ -117,20 +133,6 @@
     <p class="disclosure">※[PR]のリンク先にはアフィリエイトリンクが含まれます。広告であることを明示しています。</p>
   </section>
 
-  <section class="ai-panel" id="ai">
-    <div class="ai-head">
-      <p class="eyebrow">HAMUNIGIRI AI</p><h2>はむにぎりAIに聞く</h2>
-      <p>このサイトのデータベースにある情報だけで答えます。データにないことは「不明」と答えます。</p>
-      <div class="chips" id="aiChips"></div>
-    </div>
-    <div class="chat-box">
-      <div class="chat-log" id="chatLog" aria-live="polite"></div>
-      <form class="chat-form" id="chatForm">
-        <input id="chatInput" type="text" placeholder="例：定価はいくら？" aria-label="AIへの質問" autocomplete="off">
-        <button type="submit">聞く</button>
-      </form>
-    </div>
-  </section>
 
   <section class="section about" id="about">
     <p class="eyebrow">ABOUT</p><h2>このサイトについて</h2>
@@ -145,7 +147,7 @@
     <div class="footer-links">
       <a href="privacy">プライバシーポリシー</a>
       <a href="terms">利用規約</a>
-      <a href="https://github.com/hamunigiri-oji/hamunigiri-daihyakka/issues" target="_blank" rel="noopener">お問い合わせ（GitHub Issues）</a>
+      <a href="https://x.com/meropoke_oji" target="_blank" rel="noopener">お問い合わせ・情報提供はX（@meropoke_oji）へ</a>
     </div>
   </section>
 </main>
@@ -159,6 +161,6 @@
   </div>
 </div>
 
-<script src="app.js?v=20261214k"></script>
+<script src="app.js?v=20261214l"></script>
 </body>
 </html>
