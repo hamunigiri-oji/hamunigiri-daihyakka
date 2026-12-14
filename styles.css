@@ -109,3 +109,8 @@ nav a{padding:10px 2px}
 .purchase-box .buy-button + .blog-button{margin-top:10px}
 .purchase-note{font-size:11px;color:var(--muted);margin:10px 0 0}
 .purchase-thumb{margin:14px 0 0;font-size:11px;color:var(--muted)}
+
+/* --- カードの色チップ・カテゴリ区別（2026-12-14） --- */
+.color-chip{z-index:2}
+.tag-color{display:inline-flex;align-items:center;gap:5px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.tag-dot{width:10px;height:10px;border-radius:50%;border:1px solid #0002;flex:none}

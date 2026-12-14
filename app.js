@@ -10,7 +10,7 @@ const searchInput = document.getElementById("searchInput");
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261214l";
+const DATA_VERSION="20261214n";
 const ILLUST_NOTE="代替イラスト（実物写真ではありません）。色や形はイメージです。";
 const RAKUTEN_THUMB_NOTE="[PR] このサムネイルは楽天アフィリエイト（もしも経由）の購入導線用であり、個別商品のメイン画像ではありません。";
 
@@ -67,9 +67,9 @@ function render(loadFailed=false){
   grid.innerHTML=filtered.map(p=>`
     <article class="product-card">
     <button class="product-card-main" data-id="${esc(p.id)}" aria-label="${esc(p.name)}の詳細">
-      <span class="product-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)"><span class="art-fallback" aria-hidden="true">${esc(p.symbol||"♡")}</span>${p.illustration?`<img class="product-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><span class="illust-badge">代替イラスト・実物写真ではありません</span>`:`<span class="color-chip" style="background:${esc(p.color||"#fff")}"></span>`}</span>
+      <span class="product-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)"><span class="art-fallback" aria-hidden="true">${esc(p.symbol||"♡")}</span>${p.illustration?`<img class="product-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><span class="illust-badge">代替イラスト・実物写真ではありません</span>`:""}<span class="color-chip" style="background:${esc(p.color||"#fff")}" title="カラー：${esc(p.character||"未確認")}" aria-hidden="true"></span></span>
       <span class="product-info" style="display:block">
-        <span class="tag">${esc(p.categoryLabel)}</span>
+        <span class="tag">${esc(p.categoryLabel)}</span> <span class="tag tag-color"><span class="tag-dot" style="background:${esc(p.color||"#fff")}"></span>${esc(p.character||"カラー未確認")}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.description)}</p>
         <span class="price">${yen(p.price)}</span>
