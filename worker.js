@@ -1,6 +1,8 @@
 // Workersエントリ: /api/chat はWorkers AI、それ以外は静的アセット配信。
 // ロジックは functions/api/chat.js（Pages Functions版）と同等。
-// D1（binding: DB）未接続時は静的JSONをアセットから読む。
+// D1（binding: DB）接続時はD1から読む。productsテーブルが無い/空なら
+// 静的JSON（data/products.json・data/news.json）から自己シードする。
+// D1未接続・失敗時は静的JSONフォールバック。
 
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 
@@ -13,22 +15,7 @@ const SYSTEM_PROMPT = `あなたは非公式ファンサイト「はむにぎり
 - 在庫があるとは断定しないでください。
 - 日本語で、簡潔に答えてください。`;
 
-async function loadData(env, request) {
-if (env.DB) {
-try {
-const [p, n] = await Promise.all([
-env.DB.prepare(
-"SELECT name,character,category_label,price,size,status,release,description,seller,source,checked_at,url FROM products"
-).all(),
-env.DB.prepare("SELECT date,title,body,source,checked_at,url FROM news").all(),
-]);
-if (p.results && p.results.length) {
-return { products: p.results, news: n.results || [], from: "d1"};
-}
-} catch (_) {
-// D1未作成・未投入なら静的JSONへ
-}
-}
+async function loadStaticJson(env, request) {
 const origin = new URL(request.url).origin;
 const fetchJson = async (path) => {
 const r = env.ASSETS
@@ -43,8 +30,116 @@ fetchJson("/data/news.json"),
 return {
 products: pr.status === "fulfilled" && Array.isArray(pr.value)? pr.value: [],
 news: nr.status === "fulfilled" && Array.isArray(nr.value)? nr.value: [],
-from: "json",
 };
+}
+
+// db/schema.sql と整合するスキーマ（自己シード用）
+const SCHEMA_STATEMENTS = [
+`CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  character TEXT,
+  category TEXT,
+  category_label TEXT,
+  price INTEGER,
+  size TEXT,
+  status TEXT,
+  release TEXT,
+  description TEXT,
+  color TEXT,
+  symbol TEXT,
+  source TEXT,
+  checked_at TEXT,
+  related TEXT,
+  seller TEXT,
+  image TEXT,
+  affiliate_url TEXT,
+  image_note TEXT,
+  illustration TEXT,
+  url TEXT
+)`,
+`CREATE TABLE IF NOT EXISTS news (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT,
+  title TEXT NOT NULL,
+  body TEXT,
+  source TEXT,
+  checked_at TEXT,
+  url TEXT,
+  UNIQUE (date, title)
+)`,
+`CREATE TABLE IF NOT EXISTS shops (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  kind TEXT,
+  url TEXT,
+  note TEXT,
+  source TEXT,
+  checked_at TEXT
+)`,
+"CREATE INDEX IF NOT EXISTS idx_products_category ON products (category)",
+"CREATE INDEX IF NOT EXISTS idx_news_date ON news (date)",
+];
+
+// productsが無い/空のときだけ、静的JSONからスキーマ作成＋投入する。
+// 既にデータがあれば何もしない。失敗時は例外を投げ、呼び出し側でJSONへフォールバック。
+async function ensureSeeded(env, request) {
+let count = 0;
+try {
+const row = await env.DB.prepare("SELECT COUNT(*) AS c FROM products").first();
+count = row && typeof row.c === "number"? row.c: 0;
+} catch (_) {
+count = 0; // テーブル未作成
+}
+if (count > 0) return;
+const { products, news} = await loadStaticJson(env, request);
+if (!products.length) throw new Error("static products.json is empty");
+const statements = SCHEMA_STATEMENTS.map((sql) => env.DB.prepare(sql));
+const insertProduct = env.DB.prepare(
+"INSERT OR IGNORE INTO products (id,name,character,category,category_label,price,size,status,release,description,color,symbol,source,checked_at,related,seller,image,affiliate_url,image_note,illustration,url) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+);
+for (const p of products) {
+statements.push(
+insertProduct.bind(
+p.id ?? null, p.name ?? null, p.character ?? null, p.category ?? null,
+p.categoryLabel ?? null, typeof p.price === "number"? p.price: null,
+p.size ?? null, p.status ?? null, p.release ?? null, p.description ?? null,
+p.color ?? null, p.symbol ?? null, p.source ?? null, p.checkedAt ?? null,
+JSON.stringify(p.related || []), p.seller ?? null, p.image ?? null,
+p.affiliateUrl ?? null, p.imageNote ?? null, p.illustration ?? null, p.url ?? null
+)
+);
+}
+const insertNews = env.DB.prepare(
+"INSERT OR IGNORE INTO news (date,title,body,source,checked_at,url) VALUES (?,?,?,?,?,?)"
+);
+for (const n of news) {
+statements.push(
+insertNews.bind(n.date ?? null, n.title ?? null, n.body ?? null, n.source ?? null, n.checkedAt ?? null, n.url ?? null)
+);
+}
+await env.DB.batch(statements);
+}
+
+async function loadData(env, request) {
+if (env.DB) {
+try {
+await ensureSeeded(env, request);
+const [p, n] = await Promise.all([
+env.DB.prepare(
+"SELECT name,character,category_label,price,size,status,release,description,seller,source,checked_at,url FROM products"
+).all(),
+env.DB.prepare("SELECT date,title,body,source,checked_at,url FROM news").all(),
+]);
+if (p.results && p.results.length) {
+return { products: p.results, news: n.results || [], from: "d1"};
+}
+} catch (_) {
+// D1失敗時は静的JSONへフォールバック
+}
+}
+const { products, news} = await loadStaticJson(env, request);
+return { products, news, from: "json"};
 }
 
 function contextText(products, news) {

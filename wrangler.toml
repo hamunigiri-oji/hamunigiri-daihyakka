@@ -16,16 +16,14 @@ binding = "ASSETS"
 [ai]
 binding = "AI"
 
-# --- 以下は作成後に有効化する（未作成のまま有効だとデプロイ失敗） ---
 # D1 Database（商品・店舗情報）
-# 作成: npx wrangler d1 create hamunigiri-db
-# 実行後に表示される database_id を貼ってコメントを外す。
-# スキーマ: npx wrangler d1 execute hamunigiri-db --remote --file=db/schema.sql
-# シード:   npx wrangler d1 execute hamunigiri-db --remote --file=db/seed.sql
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "hamunigiri-db"
-# database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# 2026-12-14にダッシュボードで作成済み（hamunigiri-db）。
+# スキーマ作成と初期投入は worker.js の自己シードが自動で行う
+# （productsが無い/空のときだけ静的JSONから投入。手動なら db/schema.sql / db/seed.sql）。
+[[d1_databases]]
+binding = "DB"
+database_name = "hamunigiri-db"
+database_id = "b0d189d5-e754-4f34-be04-fc3591a14e2f"
 
 # R2 Storage（画像保存）
 # 作成: npx wrangler r2 bucket create hamunigiri-images
