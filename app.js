@@ -6,6 +6,10 @@ const grid = document.getElementById("productGrid");
 const empty = document.getElementById("emptyNote");
 const count = document.getElementById("resultCount");
 const searchInput = document.getElementById("searchInput");
+const dbSearchInput = document.getElementById("dbSearchInput");
+const clearSearchBtn = document.getElementById("clearSearch");
+/* 検索ゆらぎ吸収：カタカナ→ひらがな・空白除去（例：オモチでも探せる） */
+function fold(v){return String(v??"").toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s　]/g,"");}
 
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
@@ -51,18 +55,19 @@ async function load(){
   if(!loadFailed){products=pr.value;err.hidden=true;}
   else{products=[];err.hidden=false;}
   news=(nr.status==="fulfilled"&&Array.isArray(nr.value))?nr.value:[];
-  render(loadFailed); renderNews();
+  render(loadFailed); renderNews(); renderFilterCounts();
   if(!chatReady){initChat();chatReady=true;}
   openFromHash();
 }
 document.getElementById("retryLoad").addEventListener("click",load);
 function render(loadFailed=false){
-  const q=(searchInput.value||"").trim().toLowerCase();
+  const q=fold(searchInput.value||"");
   const filtered=products.filter(p=>{
     const okCat=currentFilter==="all"||p.category===currentFilter;
-    const hay=[p.name,p.officialName,p.series,p.character,p.description,p.categoryLabel,p.status].join(" ").toLowerCase();
+    const hay=fold([p.name,p.officialName,p.series,p.character,p.description,p.categoryLabel,p.status].join(" "));
     return okCat && (!q || hay.includes(q));
   });
+  if(clearSearchBtn) clearSearchBtn.hidden=!(q||currentFilter!=="all");
   count.textContent=loadFailed?"読み込み失敗":filtered.length+"件";
   grid.innerHTML=filtered.map(p=>`
     <article class="product-card">
@@ -71,10 +76,9 @@ function render(loadFailed=false){
       <span class="product-info" style="display:block">
         <span class="tag">${esc(p.categoryLabel)}</span> <span class="tag tag-color"><span class="tag-dot" style="background:${esc(p.color||"#fff")}"></span>${esc(p.character||"カラー未確認")}</span>
         <h3>${esc(p.name)}</h3>
-        <p>${esc(p.description)}</p>
-        <span class="price">${yen(p.price)}</span>
-        <span class="meta"> ／ ${esc(p.size)} ／ ${esc(p.status)}</span>
-        <span class="meta" style="display:block">カラー：${esc(p.character||"未確認")} ／ 販売元：${esc(p.seller||"未確認")}</span>
+        <p class="card-desc">${esc(p.description)}</p>
+        <span class="card-foot"><span class="price">${yen(p.price)}</span><span class="meta">${esc(p.size)}</span></span>
+        <span class="card-status">${esc(p.status)}</span>
       </span>
     </button>
     <a class="product-page-link" href="products/${esc(p.id)}">個別ページを見る →</a>
@@ -94,6 +98,21 @@ function setFilter(f){
   render();
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
+function renderFilterCounts(){
+  document.querySelectorAll(".filter").forEach(b=>{
+    const f=b.dataset.filter;
+    const n=f==="all"?products.length:products.filter(p=>p.category===f).length;
+    const label=b.dataset.label||b.textContent.trim(); b.dataset.label=label;
+    b.innerHTML=esc(label)+'<span class="filter-count">'+n+"</span>";
+  });
+}
+if(dbSearchInput){
+  dbSearchInput.addEventListener("input",()=>{searchInput.value=dbSearchInput.value;render();});
+  searchInput.addEventListener("input",()=>{dbSearchInput.value=searchInput.value;});
+}
+if(clearSearchBtn) clearSearchBtn.addEventListener("click",()=>{
+  searchInput.value=""; if(dbSearchInput)dbSearchInput.value=""; setFilter("all");
+});
 document.getElementById("wearFilterBtn").addEventListener("click",()=>{setFilter("wear");document.getElementById("database").scrollIntoView({behavior:"smooth"});});
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();render();document.getElementById("database").scrollIntoView({behavior:"smooth"});});
 searchInput.addEventListener("input",render);

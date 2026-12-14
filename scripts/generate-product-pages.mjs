@@ -132,7 +132,7 @@ return `<!doctype html>
 <link rel="icon" type="image/png" href="../images/favicon-192.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 ${jsonLd(p)}
-<link rel="stylesheet" href="../styles.css?v=20261214k">
+<link rel="stylesheet" href="../styles.css?v=20261214q">
 </head>
 <body>
 <header class="site-header">
@@ -168,6 +168,12 @@ ${related.length? ` <h2>関連商品</h2>
 </main>
 
 <footer><b>はむにぎり大百科</b><span>Unofficial fan site · 情報確認日 ${esc(p.checkedAt)}</span></footer>
+<nav class="bottom-nav" aria-label="スマホ用メニュー">
+<a href="../#ai"><span aria-hidden="true">♡</span>AIに聞く</a>
+<a href="../#database"><span aria-hidden="true">▤</span>図鑑</a>
+<a href="../#news"><span aria-hidden="true">✿</span>発売情報</a>
+<a href="../#trimming"><span aria-hidden="true">✂</span>トリミング</a>
+</nav>
 </body>
 </html>
 `;

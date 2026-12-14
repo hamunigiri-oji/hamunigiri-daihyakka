@@ -20,7 +20,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"はむにぎり大百科","url":"https://hamunigiri-daihyakka.taku19880210.workers.dev/","inLanguage":"ja","description":"はむにぎりの種類・定価・買える場所・発売予定・ぬい服をまとめた非公式ファンサイト。"}
 </script>
 <style>[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="styles.css?v=20261214p">
+<link rel="stylesheet" href="styles.css?v=20261214q">
 </head>
 <body>
 <header class="site-header">
@@ -88,8 +88,13 @@
 
   <section class="section" id="database">
     <div class="section-heading">
-      <div><p class="eyebrow">DATABASE</p><h2>図鑑：商品・キャラクターを探す</h2><p>カードをタップすると詳細と関連商品が見られます。価格はメーカー表示価格、確認日2026年12月14日。商品カードのメイン画像は全件「代替イラスト」であり、実物写真ではありません。公式画像は利用許可の確認が取れるまで掲載していません。[PR] 詳細画面の楽天アフィリエイト（もしも経由）サムネイルと販売ページへのリンクは広告です。そのサムネイルは購入導線用であり、個別商品のメイン画像ではありません。</p></div>
+      <div><p class="eyebrow">DATABASE</p><h2>図鑑：商品・キャラクターを探す</h2><p>カードをタップすると詳細と関連商品が見られます。価格はメーカー表示価格（確認日2026年12月14日）。画像は全件「代替イラスト」で実物写真ではありません。[PR] 詳細画面の楽天リンクは広告です。</p><details class="db-note"><summary>画像と広告リンクについて詳しく</summary><p>公式画像は利用許可の確認が取れるまで掲載していません。[PR] 詳細画面の楽天アフィリエイト（もしも経由）サムネイルと販売ページへのリンクは広告です。そのサムネイルは購入導線用であり、個別商品のメイン画像ではありません。</p></details></div>
       <span class="count" id="resultCount">読み込み中…</span>
+    </div>
+    <div class="db-toolbar">
+    <div class="db-search-row">
+      <label class="db-search"><span aria-hidden="true">⌕</span><input id="dbSearchInput" type="search" placeholder="名前・カラーで探す（例：おもち）" aria-label="図鑑内検索"></label>
+      <button type="button" id="clearSearch" class="clear-search" hidden>クリア</button>
     </div>
     <div class="filters" role="group" aria-label="カテゴリー絞り込み">
       <button class="filter active" data-filter="all">すべて</button>
@@ -100,6 +105,7 @@
       <button class="filter" data-filter="limited">限定カラー</button>
       <button class="filter" data-filter="wear">ぬい服</button>
       <button class="filter" data-filter="goods">グッズ</button>
+    </div>
     </div>
     <div class="product-grid" id="productGrid"><p class="empty-note" id="loadingNote">図鑑を読み込んでいます…</p></div>
     <p class="empty-note" id="emptyNote" hidden>該当する商品がありません。キーワードを変えてみてください。</p>
@@ -115,8 +121,9 @@
       <h3>お手入れ・トリミング</h3>
       <p class="care-lead">トリミングは必須ではありません。りぶはあと公式Xでも、目の周りの毛を少し整えるお手入れ動画が紹介されていますが、カットは自己責任です。まずは切らずにブラッシングだけで様子を見るのがおすすめです。切った毛は伸びず、元に戻りません。</p>
       <p class="care-note">※この項目の画像はすべて自作イラストです。実物写真ではありません。</p>
+      <nav class="care-jump" aria-label="トリミング項目内メニュー"><a href="#care-tools">道具</a><a href="#care-steps">手順</a><a href="#care-warn">注意点</a><a href="#care-styles">スタイル例</a><a href="#care-daily">日常ケア</a><a href="#care-carry">持ち運び</a></nav>
 
-      <h4>用意する道具</h4>
+      <h4 id="care-tools">用意する道具</h4>
       <ul class="care-tools">
         <li><b>やわらかい歯ブラシ</b><span>毛並みを整える・切った毛を払う。清潔で乾いたもの</span></li>
         <li><b>小さな糸切りバサミ</b><span>目元など細かい毛先を少量ずつ切る。眉毛用ハサミでも可</span></li>
@@ -124,7 +131,7 @@
         <li><b>明るい場所・白い紙</b><span>毛と糸の区別、切りくずの確認に</span></li>
       </ul>
 
-      <h4>基本の手順（目元を少しだけ）</h4>
+      <h4 id="care-steps">基本の手順（目元を少しだけ）</h4>
       <ol class="care-steps">
         <li>
           <img src="images/trimming/step1-brush.webp" alt="歯ブラシで目元の毛を横に流す自作イラスト" loading="lazy">
@@ -140,7 +147,7 @@
         </li>
       </ol>
 
-      <h4>注意点</h4>
+      <h4 id="care-warn">注意点</h4>
       <ul class="care-warn">
         <li><b>目の糸・刺繍・縫い目を切らない。</b>公式動画でも注意されています。糸を切るとほつれや部品の緩みにつながるおそれがあります。</li>
         <li><b>一度にたくさん切らない。</b>左右をそろえようとして切り足し続けると、どんどん短くなります。迷ったら一度止めて、離れて眺めましょう。</li>
@@ -149,7 +156,7 @@
         <li><b>切りすぎ・糸を傷めたら、それ以上切らない。</b>目が緩んだ・生地が切れた場合は操作をやめ、購入店や公式窓口、ぬいぐるみ修理の窓口へ相談を。自己加工後の破損が初期不良として交換できるとは限りません。</li>
       </ul>
 
-      <h4>スタイル例（アレンジ案）</h4>
+      <h4 id="care-styles">スタイル例（アレンジ案）</h4>
       <figure class="care-figure">
         <img src="images/trimming/styles.webp" alt="くりくりおめめ・まんまるほっぺ・ちょこんと前髪の自作イラスト" loading="lazy">
         <figcaption>左から：くりくりおめめ／まんまるほっぺ／ちょこんと前髪（自作イラスト）</figcaption>
@@ -162,7 +169,7 @@
         <li><b>モヒカン風</b><span>頭の中央に毛を集めて立たせる個性派。切る前にブラッシングで形を作れるか試しましょう。</span></li>
         <li><b>片目ちら見せ／ふわふわ無造作</b><span>左右をあえてそろえず、もともとの毛並みを活かすスタイル。切らずに楽しむ「野生のはむにぎり」も魅力です。</span></li>
       </ul>
-      <h4>汚れたとき・日常ケア</h4>
+      <h4 id="care-daily">汚れたとき・日常ケア</h4>
       <ul class="care-tools">
         <li><b>部分的な汚れは「叩いて移し取る」</b><span>洗濯不可のマスコットは水に浸けず、固く絞った布で軽く叩くように汚れを移し取り、風通しのよい日陰でしっかり乾かします。ドライヤーの熱風や直射日光は、中材への影響を考えて避けるのが無難です。</span></li>
         <li><b>寝た毛並みは表面をなでる程度に</b><span>握るうちに毛が寝たり絡まったりしたら、ぬいぐるみ用の柔らかいブラシやペット用スリッカーで毛の流れに沿って軽くとかすと、ふんわり感が戻りやすくなります。引っ張らず「表面をなでる」程度にとどめましょう。</span></li>
@@ -170,7 +177,7 @@
         <li><b>目立つ汚れ・濡れ・破損は相談を</b><span>自己判断で洗剤や薬剤を使う前に、購入店またはメーカーへ相談するのが安全です。チャームは手洗い表示ですが、洗濯機・乾燥機は不可。強くもむ・ねじる・毛を引っぱる扱いは避け、タグの表示に従ってください。</span></li>
       </ul>
 
-      <h4>持ち運び・保管のコツ</h4>
+      <h4 id="care-carry">持ち運び・保管のコツ</h4>
       <ul class="care-tools">
         <li><b>触る前に手を清潔に</b><span>手垢やほこりは洗えないマスコットの大敵。表面のほこりは強く引っぱらず、やさしく取り除きましょう。</span></li>
         <li><b>外出はポーチに入れて</b><span>ぬい撮りなどで外へ持ち出すときは、汚れやすい場所へ直接置かず、小さなポーチや透明ケースに入れて持ち歩くと汚れや擦れを防げます。</span></li>
@@ -219,6 +226,13 @@
 
 <footer><b>はむにぎり大百科</b><span>Unofficial fan site · 情報確認日 2026-12-14</span></footer>
 
+<nav class="bottom-nav" aria-label="スマホ用メニュー">
+  <a href="#ai"><span aria-hidden="true">♡</span>AIに聞く</a>
+  <a href="#database"><span aria-hidden="true">▤</span>図鑑</a>
+  <a href="#news"><span aria-hidden="true">✿</span>発売情報</a>
+  <a href="#trimming"><span aria-hidden="true">✂</span>トリミング</a>
+</nav>
+
 <div class="modal-backdrop" id="modalBackdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
@@ -226,6 +240,6 @@
   </div>
 </div>
 
-<script src="app.js?v=20261214p"></script>
+<script src="app.js?v=20261214q"></script>
 </body>
 </html>
