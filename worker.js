@@ -240,9 +240,46 @@ return Response.json({ error: "AI request failed"}, { status: 502});
 }
 }
 
+// 購入導線リンクのクリック集計。商品IDとリンク種別のみを日別に数える。
+// IPアドレス・User-Agent等の個人情報は保存しない。
+async function handleClick(request, env) {
+if (!env.DB) return new Response(null, { status: 204 });
+let productId = "", linkType = "";
+try {
+const body = await request.json();
+productId = String(body.productId || "");
+linkType = String(body.linkType || "");
+} catch (_) {}
+if (!/^[a-z0-9-]{1,64}$/.test(productId)) return new Response(null, { status: 204 });
+if (!["rakuten", "blog", "rakuten-thumb"].includes(linkType)) return new Response(null, { status: 204 });
+const day = new Date().toISOString().slice(0, 10);
+try {
+await env.DB.prepare(
+`CREATE TABLE IF NOT EXISTS link_clicks (
+  product_id TEXT NOT NULL,
+  link_type TEXT NOT NULL,
+  day TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (product_id, link_type, day)
+)`
+).run();
+await env.DB.prepare(
+`INSERT INTO link_clicks (product_id, link_type, day, count) VALUES (?, ?, ?, 1)
+ ON CONFLICT (product_id, link_type, day) DO UPDATE SET count = count + 1`
+).bind(productId, linkType, day).run();
+} catch (_) {}
+return new Response(null, { status: 204 });
+}
+
 export default {
 async fetch(request, env) {
 const url = new URL(request.url);
+if (url.pathname === "/api/click") {
+if (request.method!== "POST") {
+return Response.json({ error: "method not allowed"}, { status: 405});
+}
+return handleClick(request, env);
+}
 if (url.pathname === "/api/chat") {
 if (request.method!== "POST") {
 return Response.json({ error: "method not allowed"}, { status: 405});
