@@ -1,31 +1,35 @@
 # はむにぎり大百科 Cloudflare構成（無料枠前提）
-# デプロイ前に docs/cloudflare-setup.md の手順でIDを置き換えること。
-# IDがプレースホルダのままだと wrangler deploy は失敗する。
+# Workers静的アセット方式。GitHub連携の Deploy command は `npx wrangler deploy`。
+# 詳細手順: docs/cloudflare-setup.md
 
 name = "hamunigiri-daihyakka"
+main = "worker.js"
 compatibility_date = "2026-12-14"
 
-# Cloudflare Pages（サイト公開）
-# GitHub連携でデプロイする場合はダッシュボード側の設定が優先される。
-# Build command: （空欄） / Build output directory: .
-pages_build_output_dir = "."
+# 静的アセット（サイト本体）。/api/chat 以外はここから配信される。
+[assets]
+directory = "."
+binding = "ASSETS"
 
 # Workers AI（AI回答エンジン）
 [ai]
 binding = "AI"
 
+# --- 以下は作成後に有効化する（未作成のまま有効だとデプロイ失敗） ---
 # D1 Database（商品・店舗情報）
 # 作成: npx wrangler d1 create hamunigiri-db
-# 実行後に表示される database_id をここに貼る。
-[[d1_databases]]
-binding = "DB"
-database_name = "hamunigiri-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# 実行後に表示される database_id を貼ってコメントを外す。
+# スキーマ: npx wrangler d1 execute hamunigiri-db --remote --file=db/schema.sql
+# シード:   npx wrangler d1 execute hamunigiri-db --remote --file=db/seed.sql
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "hamunigiri-db"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"
 
 # R2 Storage（画像保存）
 # 作成: npx wrangler r2 bucket create hamunigiri-images
-# R2は無料枠内でも支払い方法の登録が必要な場合がある。未登録ならこのブロックを削除してよい
+# R2は無料枠内でも支払い方法の登録が必要な場合がある。未登録なら無効のままでよい
 # （画像はリポジトリ内 images/products/ のまま配信される）。
-[[r2_buckets]]
-binding = "IMAGES"
-bucket_name = "hamunigiri-images"
+# [[r2_buckets]]
+# binding = "IMAGES"
+# bucket_name = "hamunigiri-images"
