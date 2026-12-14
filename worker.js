@@ -168,6 +168,30 @@ const newsLines = news.map(
 return "\n" + lines.join("\n") + "\n\n\n" + newsLines.join("\n");
 }
 
+
+// ガイド質問は確認済み情報で決定的に答える（LLMの揺れで「不明」や終了品の列挙を防ぐ）
+function guideAnswer(question, calendarNews) {
+const q = question;
+const has = (...ws) => ws.some((w) => q.includes(w));
+if (has("どこで買える", "買える場所", "再販", "販売予定", "予約開始")) {
+const upcoming = (calendarNews || []).filter((n) => n.status !== "終了")
+.sort((a, b) => String(a.sort || a.date).localeCompare(String(b.sort || b.date))).slice(0, 6);
+if (upcoming.length) {
+return "今後の販売・予約予定です（2026-12-14確認）。在庫は断定できません。\n" +
+upcoming.map((n) => `・${n.date} ${n.title}（購入制限：${n.limit || "未確認"}）`).join("\n") +
+"\n詳しくはサイトの「販売カレンダー」を見てください。受付終了・品切れのものもあります。";
+}
+}
+if (has("誕生日")) return "公式SNSで確認できる誕生日は8種です（2026-12-14確認）。\n・おもち 10月10日／きなこ 7月5日／みたらし 3月4日／ごまきち 11月5日\n・おこめ 8月18日／こむぎ 9月23日／おそば 10月8日／くろまめ 9月6日\n・限定カラーやフレンズの誕生日は未確認です";
+if (has("人気", "ランキング")) return "公式の人気ランキングは確認できていません。\n・目安として、ヴィレヴァン公式オンラインのお気に入り登録数（2026-11-19時点）ではきなこ578人、おもち383人、みたらし244人と紹介されています\n・販売数ではないため、人気の断定には使えません";
+if (has("偽物", "正規品", "類似品", "初期ロット")) return "正規品の確認は、見た目だけでなく販売経路とタグで判断してください。\n・メーカーFAQでは、公式通販と、Amazonで販売元・出荷元の両方がAmazon.co.jpの商品が正規商品と案内されています\n・他店購入でも、りぶはあとのタグ確認が案内されています\n・タグや品番だけでは真正性を保証できません\n・初期ロットの見分け方は公式情報では未確認です\n詳しくはサイトの「正規品の見分け方」を見てください。";
+if (has("相場", "フリマ", "メルカリ")) return "相場は出品価格と成約価格を分けて見てください（2026-12-14確認）。\n・通常マスコットの定価は1,760円、公式通販1点の送料込み目安は2,530円（沖縄以外）\n・2026-12-01確認のメルカリ出品例では通常色2,700〜3,550円、限定色13,980〜14,000円がありましたが、成約価格ではありません\n・買う前に販売元、送料、状態、タグを確認してください";
+if (has("ぬい服", "セリア", "クローゼット", "着せ替え")) return "ぬい服の適合はタイプで違います（2026-12-14確認）。\n・公式旧3セット（1,320〜1,980円）は通常マスコット専用\n・新作Tシャツ1,100円・パーカー1,320円は通常／ポージング／鳥フレンズ対応と案内\n・チャームへの適合は未確認\n・セリアのエプロン（首まわり約9.5cm・腰まわり約12.5cm）は着用できたと紹介されていますが、合わない服もあります\n・買う前に胴の最大周長と頭の最大周長を測り、服の開口部・内周と比べてください";
+if (has("違い", "比較", "選び方", "プレゼント")) return "タイプの違いです。\n・マスコット：1,760円、W6×D5.5×H10cm、チェーンなし、洗濯不可。握る・飾る向き\n・チャーム：1,320円、W5.5×D4×H8cm、チェーンあり、手洗い。付けて持ち歩く向き\n・ポージング：3,080円、骨パーツ入りで姿勢を変えられる。撮影向き\n・フレンズ：各1,980円。ひつじ3種・鳥9種";
+if (has("持ち運び", "収納", "ポーチ", "ケース")) return "持ち運び・収納の目安です。\n・マスコット本体はW6×D5.5×H10cm。ケースは内寸で幅・奥行き・高さとも本体より余裕があるものを選んでください\n・外寸90×60×130mm級のボックスポーチは1匹向けの実例として紹介されていますが、内寸は商品ごとに未確認です\n・汚れ防止には透明ケースやポーチが便利です";
+return null;
+}
+
 async function handleChat(request, env) {
 let question = "";
 try {
@@ -181,6 +205,9 @@ if (!env.AI) {
 return Response.json({ error: "Workers AI is not bound"}, { status: 503});
 }
 const { products: allProducts, news, from} = await loadData(env, request);
+const { news: calendarNews} = await loadStaticJson(env, request);
+const guide = guideAnswer(question, calendarNews);
+if (guide) return Response.json({ answer: guide, source: from});
 // 質問に関連する商品を優先して渡す（全件渡すと後半の商品を見落とすため）
 const q = question.toLowerCase();
 const scored = allProducts.map((p) => {
