@@ -6,7 +6,7 @@
 
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 // 静的JSONを更新したらこの版数を上げる。D1側の版数と違えば静的JSONで上書き同期する。
-const DATA_VERSION = "20261214l";
+const DATA_VERSION = "20261214m";
 
 const SYSTEM_PROMPT = `あなたは非公式ファンサイト「はむにぎり大百科」のAIアシスタントです。
 以下のルールを厳守してください。
@@ -175,7 +175,17 @@ return Response.json({ error: "question is required"}, { status: 400});
 if (!env.AI) {
 return Response.json({ error: "Workers AI is not bound"}, { status: 503});
 }
-const { products, news, from} = await loadData(env, request);
+const { products: allProducts, news, from} = await loadData(env, request);
+// 質問に関連する商品を優先して渡す（全件渡すと後半の商品を見落とすため）
+const q = question.toLowerCase();
+const scored = allProducts.map((p) => {
+const hay = [p.name, p.character, p.category_label, p.categoryLabel, p.status, p.seller, p.description].join(" ").toLowerCase();
+let score = 0;
+for (const w of hay.split(/[\s・／（）、,]+/)) { if (w.length >= 2 && q.includes(w)) score += w.length; }
+if (/買える|どこ|購入|販売|在庫|予約/.test(q) && /予定|受付|販売/.test(p.status || "")) score += 3;
+return { p, score };
+}).sort((a, b) => b.score - a.score);
+const products = (scored.some((x) => x.score > 0) ? scored.filter((x) => x.score > 0) : scored).slice(0, 14).map((x) => x.p);
 if (!products.length) {
 return Response.json({ error: "product data unavailable"}, { status: 503});
 }
@@ -185,7 +195,7 @@ messages: [
 { role: "system", content: SYSTEM_PROMPT + "\n\n" + contextText(products, news)},
 { role: "user", content: question},
 ],
-max_tokens: 512,
+max_tokens: 400,
 });
 const answer = String(result.response || "").trim();
 if (!answer) throw new Error("empty response");
