@@ -1,46 +1,160 @@
 let products = [];
+let news = [];
 let currentFilter = "all";
+const BLOG_URL = "https://meropoke-oji.hatenablog.com/entry/2026/12/14/091250";
 const grid = document.getElementById("productGrid");
 const empty = document.getElementById("emptyNote");
 const count = document.getElementById("resultCount");
 const searchInput = document.getElementById("searchInput");
 
-async function loadProducts(){
+function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
+
+async function load(){
   try{
-    const response = await fetch("data/products.json");
-    products = await response.json();
-  }catch(e){ products = []; }
-  render();
+    const [p,n] = await Promise.all([fetch("data/products.json"), fetch("data/news.json")]);
+    products = await p.json(); news = await n.json();
+  }catch(e){ products=[]; news=[]; }
+  render(); renderNews(); initChat(); openFromHash();
 }
 function render(){
-  const q = (searchInput.value || "").trim().toLowerCase();
-  const filtered = products.filter(p => {
-    const matchesCategory = currentFilter === "all" || p.category === currentFilter;
-    const haystack = [p.name,p.character,p.description,p.categoryLabel].join(" ").toLowerCase();
-    return matchesCategory && haystack.includes(q);
+  const q=(searchInput.value||"").trim().toLowerCase();
+  const filtered=products.filter(p=>{
+    const okCat=currentFilter==="all"||p.category===currentFilter;
+    const hay=[p.name,p.character,p.description,p.categoryLabel,p.status].join(" ").toLowerCase();
+    return okCat && (!q || hay.includes(q));
   });
-  count.textContent = `${filtered.length}件`;
-  grid.innerHTML = filtered.map(p => `
-    <article class="product-card">
-      <div class="product-art" aria-hidden="true">${escapeHtml(p.symbol || "♡")}</div>
-      <div class="product-info">
-        <span class="tag">${escapeHtml(p.categoryLabel || "商品情報")}</span>
-        <h3>${escapeHtml(p.name)}</h3>
-        <p>${escapeHtml(p.description || "詳細情報を確認中です。")}</p>
-        <small class="tag">${escapeHtml(p.status || "情報確認中")}</small>
-      </div>
-    </article>`).join("");
-  empty.hidden = filtered.length > 0;
+  count.textContent=filtered.length+"件";
+  grid.innerHTML=filtered.map(p=>`
+    <button class="product-card" data-id="${esc(p.id)}" aria-label="${esc(p.name)}の詳細">
+      <span class="product-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)">${esc(p.symbol||"♡")}<span class="color-chip" style="background:${esc(p.color||"#fff")}"></span></span>
+      <span class="product-info" style="display:block">
+        <span class="tag">${esc(p.categoryLabel)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.description)}</p>
+        <span class="price">${yen(p.price)}</span>
+        <span class="meta"> ／ ${esc(p.size)} ／ ${esc(p.status)}</span>
+      </span>
+    </button>`).join("");
+  empty.hidden=filtered.length>0;
+  grid.querySelectorAll(".product-card").forEach(c=>c.addEventListener("click",()=>{location.hash="product/"+c.dataset.id;}));
 }
-function escapeHtml(value){
-  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderNews(){
+  document.getElementById("newsList").innerHTML=news.map(n=>`
+    <article class="news-card"><time>${esc(n.date)}</time><h3>${esc(n.title)}</h3>
+    <p>${esc(n.body)}</p><p class="meta">出典：${esc(n.source)}／確認日：${esc(n.checkedAt)}</p>
+    ${n.url?`<a href="${esc(n.url)}" target="_blank" rel="noopener">公式ページを見る →</a>`:""}</article>`).join("");
 }
-document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
-  document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-  button.classList.add("active");
-  currentFilter = button.dataset.filter;
+function setFilter(f){
+  currentFilter=f;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));
   render();
-}));
-document.getElementById("searchForm").addEventListener("submit", e => {e.preventDefault();render();});
-searchInput.addEventListener("input", render);
-loadProducts();
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
+document.getElementById("wearFilterBtn").addEventListener("click",()=>{setFilter("wear");document.getElementById("database").scrollIntoView({behavior:"smooth"});});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();render();document.getElementById("database").scrollIntoView({behavior:"smooth"});});
+searchInput.addEventListener("input",render);
+
+/* 詳細モーダル（ハッシュルーティング） */
+const backdrop=document.getElementById("modalBackdrop");
+function openDetail(id){
+  const p=products.find(x=>x.id===id); if(!p) return;
+  const related=(p.related||[]).map(r=>products.find(x=>x.id===r)).filter(Boolean);
+  document.getElementById("modalBody").innerHTML=`
+    <div class="detail-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)">${esc(p.symbol||"♡")}</div>
+    <span class="tag">${esc(p.categoryLabel)}</span>
+    <h2 id="modalTitle">${esc(p.name)}</h2>
+    <p>${esc(p.description)}</p>
+    <table class="detail-table">
+      <tr><th>価格</th><td>${yen(p.price)}${p.price!=null?"（メーカー表示価格・税込）":""}</td></tr>
+      <tr><th>サイズ</th><td>${esc(p.size)}</td></tr>
+      <tr><th>販売状況</th><td>${esc(p.status)}</td></tr>
+      <tr><th>発売・出荷</th><td>${esc(p.release)}</td></tr>
+      <tr><th>出典</th><td>${esc(p.source)}</td></tr>
+      <tr><th>確認日</th><td>${esc(p.checkedAt)}</td></tr>
+    </table>
+    ${p.url?`<p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商品ページを見る →</a></p>`:""}
+    <p>[PR] 購入先の探し方は<a href="${BLOG_URL}" target="_blank" rel="noopener sponsored">ガイド記事</a>にまとめています。</p>
+    ${related.length?`<h3>関連商品</h3><div class="related">${related.map(r=>`<button data-rel="${esc(r.id)}">${esc(r.name)}</button>`).join("")}</div>`:""}`;
+  backdrop.hidden=false; document.body.style.overflow="hidden";
+  document.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>{location.hash="product/"+b.dataset.rel;}));
+}
+function closeDetail(){backdrop.hidden=true;document.body.style.overflow="";if(location.hash.startsWith("#product/"))history.pushState(null,"","#database");}
+document.getElementById("modalClose").addEventListener("click",closeDetail);
+backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeDetail();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!backdrop.hidden)closeDetail();});
+function openFromHash(){
+  const m=location.hash.match(/^#product\/(.+)$/);
+  if(m) openDetail(decodeURIComponent(m[1])); else if(!backdrop.hidden) closeDetail();
+}
+window.addEventListener("hashchange",openFromHash);
+
+/* 共有 */
+const pageUrl="https://hamunigiri-oji.github.io/hamunigiri-daihyakka/";
+document.getElementById("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent("はむにぎり大百科｜種類・定価・買える場所まとめ")+"&url="+encodeURIComponent(pageUrl);
+document.getElementById("shareLine").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(pageUrl);
+document.getElementById("copyLink").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(pageUrl);e.target.textContent="コピーしました";}catch(_){e.target.textContent=pageUrl;}
+});
+
+/* はむにぎりAI：データベース内情報のみで回答 */
+const chatLog=document.getElementById("chatLog");
+function addMsg(text,who){
+  const d=document.createElement("div");d.className="msg "+who;
+  d.innerHTML=esc(text).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  chatLog.appendChild(d);chatLog.scrollTop=chatLog.scrollHeight;
+}
+function answer(qRaw){
+  const q=qRaw.toLowerCase();
+  const has=(...ws)=>ws.some(w=>q.includes(w));
+  const byCat=c=>products.filter(p=>p.category===c);
+  const line=p=>`・${p.name}：${yen(p.price)}／${p.size}／${p.status}`;
+  if(has("定価","価格","いくら","値段")){
+    return "確認済みのメーカー表示価格です（2026-12-14確認）。\n・マスコット全8色：各1,760円\n・マスコットチャーム：1,320円\n・ポージング全8色：各3,080円\n・ひつじフレンズ：各1,980円\n・HAPiNS限定カラー：各1,760円\n鳥フレンズの価格は未確認です。";
+  }
+  if(has("hapins","限定","ミルク","キャラメル")){
+    return "HAPiNS限定カラー「ミルク」「キャラメル」は各1,760円、2026-12-24 17:00予約開始予定、各1点まで予定、2027年2月中旬出荷予定です。\nhttps://www.hapins-online.com/products/21639110268";
+  }
+  if(has("種類","何色","カラー","一覧")){
+    return "マスコットは全8色です：おもち・きなこ・みたらし・ごまきち・おこめ・こむぎ・おそば・くろまめ。ほかにチャーム、ポージング全8色、ひつじフレンズ3種、HAPiNS限定2色、鳥フレンズ（詳細未確認）があります。図鑑で検索できます。";
+  }
+  if(has("ひつじ","フレンズ","メイ","ロップ","サクラ")){
+    return "ひつじフレンズはメイ・ロップ・サクラの3種、各1,980円で、2026-12-15以降販売予定です。店舗ごとの入荷日は未確認です。鳥フレンズは2026年12月下旬予定で、詳細は未確認です。";
+  }
+  if(has("ポージング")){
+    return "ポージングはむにぎりは全8色、各3,080円です。2026-12-11に予約が始まり、2026年12月下旬以降出荷予定です。新規受付の再開日は未確認です。";
+  }
+  if(has("文具女子博","イベント","マリモ")){
+    return "文具女子博2026（2026-12-16〜20、パシフィコ横浜）のマリモクラフトブースで、はむにぎりマスコット＋チャームの特別販売があります。各日ごくわずかと案内されています。";
+  }
+  if(has("トリミング","毛","お手入れ","ブラシ")){
+    return "まずやわらかい歯ブラシで毛並みを整えてください。目の周りが気になる場合だけ、小さな糸切りバサミで毛先を少しずつ。目の糸を切らないこと、切ると元に戻らないことに注意してください。ブラッシングだけで目が見えれば切らずにOKです。";
+  }
+  if(has("服","着せ替え","ぬい服","サイズ")){
+    return "ぬい服はハンドメイド中心で、公式着せ替えもあります。ただし適合サイズは商品ごとに未確認のものが多いです。マスコットは約10cm、チャームは約8cmなので、服の内寸と比べてから買ってください。";
+  }
+  if(has("買える","どこ","購入","販売","在庫")){
+    return "[PR] 購入先の探し方はガイド記事にまとめています。\n"+BLOG_URL+"\n直近の予定は、12/15以降ひつじフレンズ販売、12/24 17:00 HAPiNS限定カラー予約開始です。在庫は販売元の最新表示を確認してください。";
+  }
+  const hit=products.find(p=>q.includes(p.character.toLowerCase())||q.includes(p.name.toLowerCase()));
+  if(hit) return line(hit)+`\n${hit.description}\n出典：${hit.source}／確認日：${hit.checkedAt}`;
+  return "不明です。その情報はこのサイトのデータベースにありません。定価・種類・発売予定・買える場所・トリミング・ぬい服について聞いてみてください。";
+}
+function initChat(){
+  const chips=["定価はいくら？","種類を教えて","どこで買える？","HAPiNS限定カラーは？","トリミングのやり方","ぬい服のサイズは？"];
+  const box=document.getElementById("aiChips");
+  box.innerHTML=chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join("");
+  box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>ask(b.textContent)));
+  addMsg("こんにちは。はむにぎりAIです。種類・定価・発売予定・買える場所・トリミング・ぬい服について、データベースにある情報だけで答えます。","ai");
+}
+function ask(text){
+  const t=text.trim(); if(!t) return;
+  addMsg(t,"user");
+  setTimeout(()=>addMsg(answer(t),"ai"),250);
+}
+document.getElementById("chatForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const input=document.getElementById("chatInput");
+  ask(input.value); input.value="";
+});
+load();

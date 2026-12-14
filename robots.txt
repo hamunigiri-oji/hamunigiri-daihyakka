@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hamunigiri-oji.github.io/hamunigiri-daihyakka/sitemap.xml

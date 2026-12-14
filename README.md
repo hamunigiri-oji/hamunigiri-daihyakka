@@ -1,63 +1,49 @@
-# はむにぎり大百科 starter
+# はむにぎり大百科
 
-はむにぎり関連情報サイトの初期テンプレートです。スマートフォン・PC対応の静的サイトです。
+はむにぎりの種類・定価・買える場所・発売予定・ぬい服・トリミングをまとめた、非公式ファンサイトです。
 
-## 現在できること
-- トップページとカテゴリー導線
-- 商品データのJSON読み込み
-- キーワード検索・カテゴリー絞り込み
-- ぬい服・ショップ・AI機能の案内枠
-- 広告・アフィリエイト表示方針の案内
-- プライバシー・利用上の注意の下書き
+公開URL：https://hamunigiri-oji.github.io/hamunigiri-daihyakka/
 
-## まだ実装していないこと
-- 本物の商品データ、商品画像、価格、在庫情報
-- AIチャット（現在は開発予定の案内のみ）
-- 管理画面・ユーザー投稿
-- 決済・注文受付・在庫管理
-- アフィリエイトリンク
-- 独自ドメイン
+## 実装済み機能
 
-## 公開前に必ず行うこと
-1. `data/products.json` に公式情報等で確認した商品データを追加する。
-2. 画像・ロゴ・文章は権利・利用条件を確認した素材だけを使う。
-3. `hello@example.com` を実際に管理できる問い合わせ先に変更する。
-4. `PRIVACY.md` と `TERMS.md` を運営実態に合わせて確認・修正する。
-5. アフィリエイト参加審査に通過する前に、参加済みであるかのようなリンクや表示をしない。
-6. 商品販売を開始する場合は、特定商取引法に基づく表示、返品・配送条件、個人情報の取扱い、決済事業者の条件を整える。
-7. このサイトがメーカー公式ではないことを明示する。
+- 図鑑：商品・キャラクター一覧（27件）、キーワード検索、カテゴリー絞り込み
+- 商品詳細：カードをタップでモーダル表示（`#product/<id>` のハッシュルーティング）、関連商品
+- 販売・購入情報／ニュース：出典・確認日付き（4件）
+- ぬい服・着せ替え図鑑：適合未確認は「適合未確認」と明記
+- ショップ・おすすめ：[PR] 購入導線は運営ブログのガイド記事へ
+- はむにぎりAI：データベース内情報だけで答えるチャットUI（不明は不明と回答、おすすめ質問ボタン付き）
+- SEO：title / description / OGP / JSON-LD / sitemap.xml / robots.txt
+- SNS共有（X・LINE・リンクコピー）、お問い合わせは GitHub Issues
+- プライバシーポリシー（privacy.html）・利用規約（terms.html）
+- スマートフォン最優先のレスポンシブデザイン（クリーム・ベージュ・ブラウン基調）
+
+## データの正確性
+
+- 架空の商品・価格・店舗は掲載しません。確認済み情報のみ掲載し、未確認は未確認と表示します。
+- 情報確認日：2026年12月14日。各商品に出典と確認日を記録しています。
+- 画像は公式画像を転載せず、自作SVGイラストと色チップで表現しています。
+- 非公式ファンサイトであり、メーカー・販売元とは関係ありません。
+
+## ファイル構成
+
+- `index.html` トップページ
+- `styles.css` スタイル
+- `app.js` 検索・絞り込み・詳細モーダル・AIチャット
+- `data/products.json` 商品データ（27件）
+- `data/news.json` ニュース・発売情報（4件）
+- `privacy.html` / `terms.html` 法務ページ
+- `sitemap.xml` / `robots.txt` SEO
 
 ## 商品データの追加方法
-`data/products.json` は配列です。1件の例：
 
-```json
-{
-  "id": "hm-0001",
-  "name": "確認済みの商品名",
-  "character": "確認済みのキャラクター名",
-  "category": "plush",
-  "categoryLabel": "ぬいぐるみ",
-  "description": "確認した内容を簡潔に記載",
-  "status": "公式情報確認済み",
-  "symbol": "♡"
-}
-```
+`data/products.json` の配列に1件追加します。必須項目：`id`、`name`、`character`、`category`（mascot / charm / posing / friends / limited / wear）、`categoryLabel`、`price`（未確認は null）、`size`、`status`、`release`、`description`、`color`、`symbol`、`source`、`checkedAt`、`related`（関連商品IDの配列）。
 
-category は `plush`（ぬいぐるみ）、`goods`（関連グッズ）、`wear`（ぬい服）のいずれか。現状は画像URLを表示する機能を入れていないため、画像を掲載する際は権利確認と表示機能の追加が必要です。
+## 公開
 
-## 無料公開の候補
-Cloudflare Pages / Workers などの無料枠を利用できます。無料枠・制限は変更されるため、公開時点で公式料金表を確認してください。独自ドメインは通常別途費用がかかります。
+GitHub Pages（main ブランチ / root）で公開しています。main にプッシュすると自動で反映されます。
 
-## iPhoneからの公開について
-このZIPをGitHubリポジトリにアップロードし、Cloudflare Pagesと連携する方法が候補です。iPhoneのSafariからも操作できますが、初回の設定はPCの方が簡単な場合があります。
+## 未確認として残している点
 
-
-## iPhoneだけで公開する手順（GitHub + Cloudflare Pages）
-1. iPhoneのSafariでGitHubにサインインし、新しいPublicまたはPrivate repository `hamunigiri-daihyakka` を作成します。
-2. リポジトリ画面の **Add file → Upload files** から、このZIPを解凍した中身（`index.html`、`styles.css`、`app.js`、`data/`、各Markdown）をアップロードしてCommitします。ZIPそのものだけをアップロードしないでください。
-3. Cloudflareにサインインし、Workers & PagesからPagesのGit連携を選び、GitHubの `hamunigiri-daihyakka` を接続します。
-4. フレームワークはNone、Build commandは空欄または `exit 0`、Build output directoryは `.`（リポジトリのルート）に設定します。
-5. デプロイ後に発行される `*.pages.dev` のURLで表示確認します。
-6. 独自ドメイン取得後、Cloudflare PagesのCustom domainsから登録済みドメインを追加します。
-
-※Cloudflareの画面表示や無料枠は変更されることがあります。設定時に公式ドキュメントを確認してください。独自 `.com` ドメインは無料ではなく、登録料・更新料が発生します。
+- 鳥フレンズの種類・価格・サイズ（2026年12月下旬予定、詳細未確認）
+- ぬい服の適合サイズ（商品ごとに未確認）
+- 各商品の在庫・店舗ごとの入荷日

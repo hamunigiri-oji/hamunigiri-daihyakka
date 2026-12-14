@@ -12,6 +12,6 @@
 広告・アフィリエイトを導入する場合、利用する事業者とCookie等の利用について、各事業者の最新ポリシーに沿って追記してください。
 
 ## お問い合わせ
-連絡先：hello@example.com（公開前に実際の連絡先へ変更）
+連絡先：GitHub Issues（https://github.com/hamunigiri-oji/hamunigiri-daihyakka/issues）（公開前に実際の連絡先へ変更）
 
 ※この文書はひな形であり、法的助言ではありません。実際の運営内容に合わせて確認・修正してください。

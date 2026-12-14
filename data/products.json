@@ -1,1 +1,525 @@
-
+[
+  {
+    "id": "mascot-omochi",
+    "name": "はむにぎり マスコット おもち",
+    "character": "おもち",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#fff7ea",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-omochi",
+      "charm"
+    ]
+  },
+  {
+    "id": "mascot-kinako",
+    "name": "はむにぎり マスコット きなこ",
+    "character": "きなこ",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#d9b98a",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-kinako",
+      "charm"
+    ]
+  },
+  {
+    "id": "mascot-mitarashi",
+    "name": "はむにぎり マスコット みたらし",
+    "character": "みたらし",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#b9825a",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-mitarashi",
+      "charm"
+    ]
+  },
+  {
+    "id": "mascot-gomakichi",
+    "name": "はむにぎり マスコット ごまきち",
+    "character": "ごまきち",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#8a7a68",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-gomakichi",
+      "charm"
+    ]
+  },
+  {
+    "id": "mascot-okome",
+    "name": "はむにぎり マスコット おこめ",
+    "character": "おこめ",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#f3ead8",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-okome",
+      "charm"
+    ]
+  },
+  {
+    "id": "mascot-komugi",
+    "name": "はむにぎり マスコット こむぎ",
+    "character": "こむぎ",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#e3cda8",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-komugi",
+      "charm"
+    ]
+  },
+  {
+    "id": "mascot-osoba",
+    "name": "はむにぎり マスコット おそば",
+    "character": "おそば",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#a98a6d",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-osoba",
+      "charm"
+    ]
+  },
+  {
+    "id": "mascot-kuromame",
+    "name": "はむにぎり マスコット くろまめ",
+    "character": "くろまめ",
+    "category": "mascot",
+    "categoryLabel": "マスコット",
+    "price": 1760,
+    "size": "約10cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "手のひらサイズの基本タイプ。毛並みを整えると表情が見えやすくなります。",
+    "color": "#5d554e",
+    "symbol": "🍙",
+    "source": "公式情報等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "posing-kuromame",
+      "charm"
+    ]
+  },
+  {
+    "id": "charm",
+    "name": "はむにぎり マスコットチャーム",
+    "character": "チャーム",
+    "category": "charm",
+    "categoryLabel": "チャーム",
+    "price": 1320,
+    "size": "約8cm",
+    "status": "販売情報は要確認",
+    "release": "発売日は未確認",
+    "description": "チェーン付きでバッグにつけやすい小さめタイプ。",
+    "color": "#f0dfc8",
+    "symbol": "♡",
+    "source": "2026-12-14確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "posing-omochi",
+    "name": "ポージングはむにぎり おもち",
+    "character": "おもち",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#fff7ea",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "posing-kinako",
+    "name": "ポージングはむにぎり きなこ",
+    "character": "きなこ",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#d9b98a",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-kinako"
+    ]
+  },
+  {
+    "id": "posing-mitarashi",
+    "name": "ポージングはむにぎり みたらし",
+    "character": "みたらし",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#b9825a",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-mitarashi"
+    ]
+  },
+  {
+    "id": "posing-gomakichi",
+    "name": "ポージングはむにぎり ごまきち",
+    "character": "ごまきち",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#8a7a68",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-gomakichi"
+    ]
+  },
+  {
+    "id": "posing-okome",
+    "name": "ポージングはむにぎり おこめ",
+    "character": "おこめ",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#f3ead8",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-okome"
+    ]
+  },
+  {
+    "id": "posing-komugi",
+    "name": "ポージングはむにぎり こむぎ",
+    "character": "こむぎ",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#e3cda8",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-komugi"
+    ]
+  },
+  {
+    "id": "posing-osoba",
+    "name": "ポージングはむにぎり おそば",
+    "character": "おそば",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#a98a6d",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-osoba"
+    ]
+  },
+  {
+    "id": "posing-kuromame",
+    "name": "ポージングはむにぎり くろまめ",
+    "character": "くろまめ",
+    "category": "posing",
+    "categoryLabel": "ポージング",
+    "price": 3080,
+    "size": "サイズ詳細は未確認",
+    "status": "予約受付は2026-12-11開始",
+    "release": "2026年12月下旬以降出荷予定",
+    "description": "姿勢を変えて写真を撮りやすいポージングタイプ。全8色。",
+    "color": "#5d554e",
+    "symbol": "✿",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-kuromame"
+    ]
+  },
+  {
+    "id": "sheep-mei",
+    "name": "はむにぎりフレンズ ひつじ メイ",
+    "character": "メイ",
+    "category": "friends",
+    "categoryLabel": "フレンズ",
+    "price": 1980,
+    "size": "サイズ詳細は未確認",
+    "status": "2026-12-15以降販売予定",
+    "release": "2026-12-15以降",
+    "description": "ひつじフレンズの1種。店舗ごとの入荷日は未確認です。",
+    "color": "#efe6da",
+    "symbol": "🐑",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "sheep-rop",
+    "name": "はむにぎりフレンズ ひつじ ロップ",
+    "character": "ロップ",
+    "category": "friends",
+    "categoryLabel": "フレンズ",
+    "price": 1980,
+    "size": "サイズ詳細は未確認",
+    "status": "2026-12-15以降販売予定",
+    "release": "2026-12-15以降",
+    "description": "ひつじフレンズの1種。店舗ごとの入荷日は未確認です。",
+    "color": "#efe6da",
+    "symbol": "🐑",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "sheep-sakura",
+    "name": "はむにぎりフレンズ ひつじ サクラ",
+    "character": "サクラ",
+    "category": "friends",
+    "categoryLabel": "フレンズ",
+    "price": 1980,
+    "size": "サイズ詳細は未確認",
+    "status": "2026-12-15以降販売予定",
+    "release": "2026-12-15以降",
+    "description": "ひつじフレンズの1種。店舗ごとの入荷日は未確認です。",
+    "color": "#efe6da",
+    "symbol": "🐑",
+    "source": "公式案内等で確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "hapins-milk",
+    "name": "HAPiNS限定カラー ミルク",
+    "character": "ミルク",
+    "category": "limited",
+    "categoryLabel": "限定カラー",
+    "price": 1760,
+    "size": "サイズ詳細は未確認",
+    "status": "2026-12-24 17:00予約開始予定・各1点まで予定",
+    "release": "2027年2月中旬出荷予定",
+    "description": "HAPiNSオリジナル限定カラー。チーク付き。",
+    "color": "#fffaf0",
+    "symbol": "★",
+    "source": "HAPiNS公式商品ページ",
+    "checkedAt": "2026-12-14",
+    "url": "https://www.hapins-online.com/products/21639110268",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "hapins-caramel",
+    "name": "HAPiNS限定カラー キャラメル",
+    "character": "キャラメル",
+    "category": "limited",
+    "categoryLabel": "限定カラー",
+    "price": 1760,
+    "size": "サイズ詳細は未確認",
+    "status": "2026-12-24 17:00予約開始予定・各1点まで予定",
+    "release": "2027年2月中旬出荷予定",
+    "description": "HAPiNSオリジナル限定カラー。チーク付き。",
+    "color": "#c68b59",
+    "symbol": "★",
+    "source": "HAPiNS公式商品ページ",
+    "checkedAt": "2026-12-14",
+    "url": "https://www.hapins-online.com/products/21639110268",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "bird-friends",
+    "name": "はむにぎりフレンズ 鳥フレンズ",
+    "character": "鳥フレンズ",
+    "category": "friends",
+    "categoryLabel": "フレンズ",
+    "price": null,
+    "size": "未確認",
+    "status": "2026年12月下旬予定・詳細未確認",
+    "release": "2026年12月下旬予定",
+    "description": "種類・価格・サイズなどの詳細は未確認です。公式案内が出たら更新します。",
+    "color": "#dfe8dc",
+    "symbol": "🕊",
+    "source": "確認済み予定情報",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "sheep-mei"
+    ]
+  },
+  {
+    "id": "wear-official",
+    "name": "公式着せ替え",
+    "character": "ぬい服",
+    "category": "wear",
+    "categoryLabel": "ぬい服・着せ替え",
+    "price": null,
+    "size": "適合サイズ未確認",
+    "status": "適合未確認",
+    "release": "—",
+    "description": "公式の着せ替え商品があります。対象サイズ・適合は商品ごとに未確認です。",
+    "color": "#e8eddf",
+    "symbol": "🧵",
+    "source": "一般情報・適合は未確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "wear-handmade",
+    "name": "ハンドメイドぬい服",
+    "character": "ぬい服",
+    "category": "wear",
+    "categoryLabel": "ぬい服・着せ替え",
+    "price": null,
+    "size": "適合サイズ未確認",
+    "status": "適合未確認",
+    "release": "—",
+    "description": "ハンドメイド中心の市場です。作家・商品ごとにサイズが異なるため適合は未確認です。",
+    "color": "#e8eddf",
+    "symbol": "🧵",
+    "source": "一般情報・適合は未確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "wear-babushka",
+    "name": "バブーシュカ（三角巾）",
+    "character": "ぬい服",
+    "category": "wear",
+    "categoryLabel": "ぬい服・着せ替え",
+    "price": null,
+    "size": "適合サイズ未確認",
+    "status": "適合未確認",
+    "release": "—",
+    "description": "頭に巻くタイプの小物。サイズ・適合は未確認です。",
+    "color": "#e8eddf",
+    "symbol": "🧵",
+    "source": "一般情報・適合は未確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  },
+  {
+    "id": "wear-hat",
+    "name": "帽子・ヘッドアクセサリー",
+    "character": "ぬい服",
+    "category": "wear",
+    "categoryLabel": "ぬい服・着せ替え",
+    "price": null,
+    "size": "適合サイズ未確認",
+    "status": "適合未確認",
+    "release": "—",
+    "description": "頭まわりのサイズ確認が必要です。適合は未確認です。",
+    "color": "#e8eddf",
+    "symbol": "🧵",
+    "source": "一般情報・適合は未確認",
+    "checkedAt": "2026-12-14",
+    "related": [
+      "mascot-omochi"
+    ]
+  }
+]

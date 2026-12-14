@@ -8,6 +8,6 @@
 6. 広告・アフィリエイトリンクを設置する場合は、利用者が広告であることを認識できるよう表示します。
 7. 画像・文章・ロゴ等の権利を尊重し、許諾または利用条件を確認した素材のみ掲載します。
 
-お問い合わせ：hello@example.com（公開前に変更）
+お問い合わせ：GitHub Issues（https://github.com/hamunigiri-oji/hamunigiri-daihyakka/issues）（公開前に変更）
 
 ※公開前に運営実態に合わせて修正してください。
