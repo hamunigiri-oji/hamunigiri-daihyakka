@@ -10,7 +10,7 @@ const searchInput = document.getElementById("searchInput");
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261214i";
+const DATA_VERSION="20261214j";
 const ILLUST_NOTE="代替イラスト（実物写真ではありません）。色や形はイメージです。";
 const RAKUTEN_THUMB_NOTE="[PR] このサムネイルは楽天アフィリエイト（もしも経由）の購入導線用であり、個別商品のメイン画像ではありません。";
 async function fetchJson(path){
@@ -43,6 +43,7 @@ function render(loadFailed=false){
   });
   count.textContent=loadFailed?"読み込み失敗":filtered.length+"件";
   grid.innerHTML=filtered.map(p=>`
+    <div class="product-card-wrap">
     <button class="product-card" data-id="${esc(p.id)}" aria-label="${esc(p.name)}の詳細">
       <span class="product-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)"><span class="art-fallback" aria-hidden="true">${esc(p.symbol||"♡")}</span>${p.illustration?`<img class="product-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><span class="illust-badge">代替イラスト・実物写真ではありません</span>`:`<span class="color-chip" style="background:${esc(p.color||"#fff")}"></span>`}</span>
       <span class="product-info" style="display:block">
@@ -53,7 +54,9 @@ function render(loadFailed=false){
         <span class="meta"> ／ ${esc(p.size)} ／ ${esc(p.status)}</span>
         <span class="meta" style="display:block">カラー：${esc(p.character||"未確認")} ／ 販売元：${esc(p.seller||"未確認")}</span>
       </span>
-    </button>`).join("");
+    </button>
+    <a class="card-page-link" href="products/${esc(p.id)}.html">個別ページを見る →</a>
+    </div>`).join("");
   empty.hidden=loadFailed||filtered.length>0;
   grid.querySelectorAll(".product-card").forEach(c=>c.addEventListener("click",()=>{location.hash="product/"+c.dataset.id;}));
 }
@@ -81,10 +84,13 @@ function openDetail(id){
   document.getElementById("modalBody").innerHTML=`
     <div class="detail-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)"><span class="art-fallback" aria-hidden="true">${esc(p.symbol||"♡")}</span>${p.illustration?`<img class="detail-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" onerror="this.nextElementSibling.remove();this.remove()"><span class="illust-badge">代替イラスト・実物写真ではありません</span>`:""}</div>
     ${p.illustration?`<p class="meta">メイン画像：${ILLUST_NOTE}</p>`:""}
-    ${p.image?`<p class="meta">${RAKUTEN_THUMB_NOTE}<br><a href="${esc(p.affiliateUrl||p.image)}" target="_blank" rel="noopener sponsored"><img class="affiliate-thumb" src="${esc(p.image)}" alt="${esc(p.name)}の楽天販売ページ（購入導線用サムネイル）" loading="lazy" onerror="this.closest('p').remove()"></a> ${esc(p.imageNote||"画像は楽天市場の販売ページのものです。")}</p>`:""}
     <span class="tag">${esc(p.categoryLabel)}</span>
     <h2 id="modalTitle">${esc(p.name)}</h2>
     <p>${esc(p.description)}</p>
+    <p class="price-status"><span class="price">${yen(p.price)}</span>${p.price!=null?"（メーカー表示価格・税込）":""}<br>販売状況：${esc(p.status)}</p>
+    ${p.affiliateUrl?`<p class="buy-row"><a class="buy-btn" href="${esc(p.affiliateUrl)}" target="_blank" rel="noopener sponsored">[PR] 楽天市場で価格・在庫を見る</a></p><p class="meta">広告リンクです。価格・在庫はリンク先で確認してください。</p>`:""}
+    <p>[PR] 購入先の探し方は<a href="${BLOG_URL}" target="_blank" rel="noopener sponsored">ガイド記事</a>にまとめています。</p>
+    ${p.image?`<p class="meta">${RAKUTEN_THUMB_NOTE}<br><a href="${esc(p.affiliateUrl||p.image)}" target="_blank" rel="noopener sponsored"><img class="affiliate-thumb" src="${esc(p.image)}" alt="${esc(p.name)}の楽天販売ページ（購入導線用サムネイル）" loading="lazy" onerror="this.closest('p').remove()"></a> ${esc(p.imageNote||"画像は楽天市場の販売ページのものです。")}</p>`:""}
     <table class="detail-table">
       <tr><th>正式な商品名</th><td>${esc(p.officialName||"未確認")}</td></tr>
       <tr><th>シリーズ</th><td>${esc(p.series||"未確認")}</td></tr>
@@ -102,8 +108,7 @@ function openDetail(id){
       <tr><th>公式画像の利用許可</th><td>${esc(p.imageInfo?.permissionStatus||"未確認")}（確認日：${esc(p.imageInfo?.checkedAt||p.checkedAt)}）</td></tr>
     </table>
     ${p.url?`<p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商品ページを見る →</a></p>`:""}
-    ${p.affiliateUrl?`<p>[PR] <a href="${esc(p.affiliateUrl)}" target="_blank" rel="noopener sponsored">楽天市場の販売ページを見る →</a>（広告リンク。価格・在庫はリンク先で確認してください）</p>`:""}
-    <p>[PR] 購入先の探し方は<a href="${BLOG_URL}" target="_blank" rel="noopener sponsored">ガイド記事</a>にまとめています。</p>
+    <p><a href="products/${esc(p.id)}.html">この商品の個別ページを見る →</a></p>
     ${related.length?`<h3>関連商品</h3><div class="related">${related.map(r=>`<button data-rel="${esc(r.id)}">${esc(r.name)}</button>`).join("")}</div>`:""}`;
   backdrop.hidden=false; document.body.style.overflow="hidden";
   document.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>{location.hash="product/"+b.dataset.rel;}));
@@ -119,7 +124,7 @@ function openFromHash(){
 window.addEventListener("hashchange",openFromHash);
 
 /* 共有 */
-const pageUrl="https://hamunigiri-oji.github.io/hamunigiri-daihyakka/";
+const pageUrl="https://hamunigiri-daihyakka.taku19880210.workers.dev/";
 document.getElementById("shareX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent("はむにぎり大百科｜種類・定価・買える場所まとめ")+"&url="+encodeURIComponent(pageUrl);
 document.getElementById("shareLine").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(pageUrl);
 document.getElementById("copyLink").addEventListener("click",async e=>{
