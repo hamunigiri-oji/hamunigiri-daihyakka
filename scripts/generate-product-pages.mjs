@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // data/products.json から商品個別ページ（products/<id>.html）と sitemap.xml を生成する。
 // 使い方: node scripts/generate-product-pages.mjs
-// 正規URLは Cloudflare 版。ページ内の参照は相対パスなので GitHub Pages でも表示できる。
+// 正規URLは Cloudflare 版・拡張子なし（ファイル名は <id>.html のまま）。ページ内の参照は相対パスなので GitHub Pages でも表示できる。
 import { mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath} from "node:url";
@@ -21,7 +21,7 @@ const esc = (v) =>
 String(v?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const yen = (n) => (n == null? "価格未確認": `${Number(n).toLocaleString("ja-JP")}円`);
 const val = (v) => (v == null || v === ""? "未確認": v);
-const canonical = (p) => `${SITE}/products/${p.id}.html`;
+const canonical = (p) => `${SITE}/products/${p.id}`;
 
 function metaDescription(p) {
 const text = `${p.name}の定価・サイズ・販売状況まとめ。価格は${yen(p.price)}、サイズは${val(p.size)}、販売状況は${val(p.status)}（${p.checkedAt}確認）。出典付きの非公式ファンサイト「はむにぎり大百科」。`;
@@ -141,7 +141,7 @@ ${p.url? ` <p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商�
 <a href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}" target="_blank" rel="noopener">LINEで共有</a>
 </div>
 ${related.length? ` <h2>関連商品</h2>
-<div class="related">${related.map((r) => `<a href="${esc(r.id)}.html">${esc(r.name)}</a>`).join("")}</div>\n`: ""} <p><a href="../#database">← 図鑑に戻る</a></p>
+<div class="related">${related.map((r) => `<a href="${esc(r.id)}">${esc(r.name)}</a>`).join("")}</div>\n`: ""} <p><a href="../#database">← 図鑑に戻る</a></p>
 </section>
 </main>
 
@@ -159,8 +159,8 @@ await writeFile(path.join(root, "products", `${p.id}.html`), page(p), "utf8");
 const lastmod = products.map((p) => p.checkedAt).sort().at(-1);
 const urls = [
 { loc: `${SITE}/`, lastmod},
-{ loc: `${SITE}/privacy.html`, lastmod},
-{ loc: `${SITE}/terms.html`, lastmod},
+{ loc: `${SITE}/privacy`, lastmod},
+{ loc: `${SITE}/terms`, lastmod},
 ...products.map((p) => ({ loc: canonical(p), lastmod: p.checkedAt})),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

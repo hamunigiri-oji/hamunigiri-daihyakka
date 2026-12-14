@@ -55,7 +55,7 @@ function render(loadFailed=false){
         <span class="meta" style="display:block">カラー：${esc(p.character||"未確認")} ／ 販売元：${esc(p.seller||"未確認")}</span>
       </span>
     </button>
-    <a class="product-page-link" href="products/${esc(p.id)}.html">個別ページを見る →</a>
+    <a class="product-page-link" href="products/${esc(p.id)}">個別ページを見る →</a>
     </article>`).join("");
   empty.hidden=loadFailed||filtered.length>0;
   grid.querySelectorAll(".product-card-main").forEach(c=>c.addEventListener("click",()=>{location.hash="product/"+c.dataset.id;}));
@@ -107,7 +107,7 @@ function openDetail(id){
     ${p.url?`<p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商品ページを見る →</a></p>`:""}
     ${p.affiliateUrl?`<p>[PR] <a href="${esc(p.affiliateUrl)}" target="_blank" rel="noopener sponsored">楽天市場の販売ページを見る →</a>（広告リンク。価格・在庫はリンク先で確認してください）</p>`:""}
     <p>[PR] 購入先の探し方は<a href="${BLOG_URL}" target="_blank" rel="noopener sponsored">ガイド記事</a>にまとめています。</p>
-    <p><a href="products/${esc(p.id)}.html">この商品の個別ページを見る →</a></p>
+    <p><a href="products/${esc(p.id)}">この商品の個別ページを見る →</a></p>
     ${related.length?`<h3>関連商品</h3><div class="related">${related.map(r=>`<button data-rel="${esc(r.id)}">${esc(r.name)}</button>`).join("")}</div>`:""}`;
   backdrop.hidden=false; document.body.style.overflow="hidden";
   document.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>{location.hash="product/"+b.dataset.rel;}));
