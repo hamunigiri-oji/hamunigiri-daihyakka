@@ -10,7 +10,7 @@ const searchInput = document.getElementById("searchInput");
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261214b";
+const DATA_VERSION="20261214c";
 async function fetchJson(path){
   const res=await fetch(path+"?v="+DATA_VERSION,{cache:"no-cache"});
   if(!res.ok) throw new Error(path+" "+res.status);

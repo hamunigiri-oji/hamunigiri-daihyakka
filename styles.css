@@ -51,3 +51,5 @@
 @media(min-width:701px){.modal-backdrop{place-items:center;padding:24px}.modal{border-radius:22px}}
 @media(max-width:700px){.ai-panel{grid-template-columns:1fr}.product-grid{grid-template-columns:1fr 1fr}.chat-log{max-height:320px}}
 @media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr;gap:10px}.product-info{padding:11px}}
+
+[hidden]{display:none!important}
