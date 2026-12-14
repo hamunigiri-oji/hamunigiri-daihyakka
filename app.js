@@ -43,7 +43,8 @@ function render(loadFailed=false){
   });
   count.textContent=loadFailed?"読み込み失敗":filtered.length+"件";
   grid.innerHTML=filtered.map(p=>`
-    <button class="product-card" data-id="${esc(p.id)}" aria-label="${esc(p.name)}の詳細">
+    <article class="product-card">
+    <button class="product-card-main" data-id="${esc(p.id)}" aria-label="${esc(p.name)}の詳細">
       <span class="product-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)"><span class="art-fallback" aria-hidden="true">${esc(p.symbol||"♡")}</span>${p.illustration?`<img class="product-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><span class="illust-badge">代替イラスト・実物写真ではありません</span>`:`<span class="color-chip" style="background:${esc(p.color||"#fff")}"></span>`}</span>
       <span class="product-info" style="display:block">
         <span class="tag">${esc(p.categoryLabel)}</span>
@@ -53,9 +54,11 @@ function render(loadFailed=false){
         <span class="meta"> ／ ${esc(p.size)} ／ ${esc(p.status)}</span>
         <span class="meta" style="display:block">カラー：${esc(p.character||"未確認")} ／ 販売元：${esc(p.seller||"未確認")}</span>
       </span>
-    </button>`).join("");
+    </button>
+    <a class="product-page-link" href="products/${esc(p.id)}.html">個別ページを見る →</a>
+    </article>`).join("");
   empty.hidden=loadFailed||filtered.length>0;
-  grid.querySelectorAll(".product-card").forEach(c=>c.addEventListener("click",()=>{location.hash="product/"+c.dataset.id;}));
+  grid.querySelectorAll(".product-card-main").forEach(c=>c.addEventListener("click",()=>{location.hash="product/"+c.dataset.id;}));
 }
 function renderNews(){
   document.getElementById("newsList").innerHTML=news.map(n=>`
@@ -104,6 +107,7 @@ function openDetail(id){
     ${p.url?`<p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商品ページを見る →</a></p>`:""}
     ${p.affiliateUrl?`<p>[PR] <a href="${esc(p.affiliateUrl)}" target="_blank" rel="noopener sponsored">楽天市場の販売ページを見る →</a>（広告リンク。価格・在庫はリンク先で確認してください）</p>`:""}
     <p>[PR] 購入先の探し方は<a href="${BLOG_URL}" target="_blank" rel="noopener sponsored">ガイド記事</a>にまとめています。</p>
+    <p><a href="products/${esc(p.id)}.html">この商品の個別ページを見る →</a></p>
     ${related.length?`<h3>関連商品</h3><div class="related">${related.map(r=>`<button data-rel="${esc(r.id)}">${esc(r.name)}</button>`).join("")}</div>`:""}`;
   backdrop.hidden=false; document.body.style.overflow="hidden";
   document.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>{location.hash="product/"+b.dataset.rel;}));
