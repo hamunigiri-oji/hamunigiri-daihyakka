@@ -132,7 +132,7 @@ return `<!doctype html>
 <link rel="icon" type="image/png" href="../images/favicon-192.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 ${jsonLd(p)}
-<link rel="stylesheet" href="../styles.css?v=20261214r">
+<link rel="stylesheet" href="../styles.css?v=20261214s">
 </head>
 <body>
 <header class="site-header">
@@ -141,7 +141,7 @@ ${jsonLd(p)}
 <span><b>はむにぎり大百科</b><small>THE HAMUNIGIRI GUIDE</small></span>
 </a>
 <nav aria-label="メインメニュー">
-<a href="../#database">図鑑</a><a href="../#calendar">販売カレンダー</a><a href="../#fashion">ぬい服</a><a href="../#shop">ショップ</a><a href="../#ai">AIに聞く</a><a href="../#about">このサイトについて</a>
+<a href="../#ai">AIに聞く</a><a href="../#database">図鑑</a><a href="../guides/calendar">販売カレンダー</a><a href="../guides/faq">FAQ</a><a href="../guides/price">定価・相場</a><a href="../guides/characters">キャラクター</a><a href="../guides/clothes">ぬい服</a><a href="../guides/trimming">トリミング</a><a href="../guides/authentic">正規品</a><a href="../guides/shop">ショップ</a><a href="../#about">このサイトについて</a>
 </nav>
 </header>
 
@@ -171,8 +171,8 @@ ${related.length? ` <h2>関連商品</h2>
 <nav class="bottom-nav" aria-label="スマホ用メニュー">
 <a href="../#ai"><span aria-hidden="true">♡</span>AIに聞く</a>
 <a href="../#database"><span aria-hidden="true">▤</span>図鑑</a>
-<a href="../#calendar"><span aria-hidden="true">✿</span>販売予定</a>
-<a href="../#trimming"><span aria-hidden="true">✂</span>トリミング</a>
+<a href="../guides/calendar"><span aria-hidden="true">✿</span>販売予定</a>
+<a href="../guides/trimming"><span aria-hidden="true">✂</span>トリミング</a>
 </nav>
 <script defer src="../clicks.js?v=20261214a"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abbe1e7281034abcb618cbbd8b880d85"}'></script><!-- End Cloudflare Web Analytics -->
@@ -191,6 +191,7 @@ const urls = [
 { loc: `${SITE}/`, lastmod},
 { loc: `${SITE}/privacy`, lastmod},
 { loc: `${SITE}/terms`, lastmod},
+...["calendar","faq","price","types","characters","clothes","trimming","authentic","carry","shop"].map((slug) => ({ loc: `${SITE}/guides/${slug}`, lastmod})),
 ...products.map((p) => ({ loc: canonical(p), lastmod: p.checkedAt})),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

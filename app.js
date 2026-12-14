@@ -1,6 +1,5 @@
 let products = [];
-let news = [];
-let currentFilter = "all";
+let currentFilter = new URLSearchParams(location.search).get("filter") || "all";
 const BLOG_URL = "https://meropoke-oji.hatenablog.com/entry/2026/12/14/091250";
 const grid = document.getElementById("productGrid");
 const empty = document.getElementById("emptyNote");
@@ -14,7 +13,7 @@ function fold(v){return String(v??"").toLowerCase().replace(/[\u30a1-\u30f6]/g,c
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261214r";
+const DATA_VERSION="20261214s";
 const ILLUST_NOTE="代替イラスト（実物写真ではありません）。色や形はイメージです。";
 const RAKUTEN_THUMB_NOTE="[PR] このサムネイルは楽天アフィリエイト（もしも経由）の購入導線用であり、個別商品のメイン画像ではありません。";
 
@@ -49,13 +48,11 @@ async function load(){
   const err=document.getElementById("loadError");
   err.hidden=true;
   count.textContent="読み込み中…";
-  // 商品とニュースは分離して読む（片方の失敗で図鑑を巻き込まない）
-  const [pr,nr]=await Promise.allSettled([fetchJson("data/products.json"),fetchJson("data/news.json")]);
+  const pr=await Promise.allSettled([fetchJson("data/products.json")]).then(r=>r[0]);
   const loadFailed=!(pr.status==="fulfilled"&&Array.isArray(pr.value));
   if(!loadFailed){products=pr.value;err.hidden=true;}
   else{products=[];err.hidden=false;}
-  news=(nr.status==="fulfilled"&&Array.isArray(nr.value))?nr.value:[];
-  render(loadFailed); renderNews(); renderFilterCounts();
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===currentFilter)); render(loadFailed); renderFilterCounts();
   if(!chatReady){initChat();chatReady=true;}
   openFromHash();
 }
@@ -86,16 +83,6 @@ function render(loadFailed=false){
   empty.hidden=loadFailed||filtered.length>0;
   grid.querySelectorAll(".product-card-main").forEach(c=>c.addEventListener("click",()=>{location.hash="product/"+c.dataset.id;}));
 }
-function renderNews(){
-  const order={"受付中":0,"予定":1,"終了":2};
-  const sorted=[...news].sort((a,b)=>((order[a.status]??1)-(order[b.status]??1))||String(a.sort||a.date).localeCompare(String(b.sort||b.date)));
-  document.getElementById("newsList").innerHTML=sorted.map(n=>`
-    <article class="news-card calendar-card"><div class="calendar-head"><time>${esc(n.date)}</time><span class="status-badge status-${esc(n.status||"予定")}">${esc(n.status||"予定")}</span></div><h3>${esc(n.title)}</h3>
-    <p>${esc(n.body)}</p>
-    <p class="calendar-meta">${n.place?`販売先：${esc(n.place)}<br>`:""}購入制限：${esc(n.limit||"未確認")}</p>
-    <p class="meta">出典：${esc(n.source)}／確認日：${esc(n.checkedAt)}</p>
-    ${n.url?`<a href="${esc(n.url)}" target="_blank" rel="noopener">公式ページを見る →</a>`:""}</article>`).join("");
-}
 function setFilter(f){
   currentFilter=f;
   document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));
@@ -117,7 +104,6 @@ if(dbSearchInput){
 if(clearSearchBtn) clearSearchBtn.addEventListener("click",()=>{
   searchInput.value=""; if(dbSearchInput)dbSearchInput.value=""; setFilter("all");
 });
-document.getElementById("wearFilterBtn").addEventListener("click",()=>{setFilter("wear");document.getElementById("database").scrollIntoView({behavior:"smooth"});});
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();render();document.getElementById("database").scrollIntoView({behavior:"smooth"});});
 searchInput.addEventListener("input",render);
 
@@ -204,32 +190,32 @@ function answer(qRaw){
     return "文具女子博2026（2026-12-16〜20、パシフィコ横浜）のマリモクラフトブースで、はむにぎりマスコット＋チャームの特別販売があります。各日ごくわずかと案内されています。";
   }
   if(has("トリミング","毛","お手入れ","ブラシ","カット")){
-    return "トリミングは必須ではなく、カットは自己責任です（2026-12-14確認）。\n・道具：やわらかい歯ブラシ、小さな糸切りバサミ\n・手順：1.歯ブラシで目元の毛を横に流す 2.目を隠す毛先だけ少しずつ切る 3.正面から確認して仕上げ\n・注意：目の糸・縫い目を切らない／切った毛は伸びない／一度にたくさん切らない\n・ブラッシングだけで目が見えれば切らずにOK\n・スタイル例：くりくりおめめ、ぷっくり口元、まんまるほっぺ、ちょこんと前髪、モヒカン風など\n・汚れたら：水に浸けず固く絞った布で叩いて移し取り陰干し。外出はポーチに入れると汚れ防止に\n詳しくはサイトの「お手入れ・トリミング」項目を見てください。";
+    return "トリミングは必須ではなく、カットは自己責任です（2026-12-14確認）。\n・道具：やわらかい歯ブラシ、小さな糸切りバサミ\n・手順：1.歯ブラシで目元の毛を横に流す 2.目を隠す毛先だけ少しずつ切る 3.正面から確認して仕上げ\n・注意：目の糸・縫い目を切らない／切った毛は伸びない／一度にたくさん切らない\n・ブラッシングだけで目が見えれば切らずにOK\n・スタイル例：くりくりおめめ、ぷっくり口元、まんまるほっぺ、ちょこんと前髪、モヒカン風など\n・汚れたら：水に浸けず固く絞った布で叩いて移し取り陰干し。外出はポーチに入れると汚れ防止に\n詳しくはお手入れ・トリミングのページを見てください。\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/trimming";
   }
   if(has("服","着せ替え","ぬい服","サイズ")){
-    return "ぬい服の適合はタイプで違います（2026-12-14確認）。\n・公式旧3セット（1,320〜1,980円）は通常マスコット専用\n・新作Tシャツ1,100円・パーカー1,320円は通常／ポージング／鳥フレンズ対応と案内\n・チャームへの適合は未確認\n・セリアのエプロン（首まわり約9.5cm・腰まわり約12.5cm）は着用できた事例がありますが、合わない服もあります\n・買う前に胴の最大周長と頭の最大周長を測り、服の開口部・内周と比べてください";
+    return "ぬい服の適合はタイプで違います（2026-12-14確認）。\n・公式旧3セット（1,320〜1,980円）は通常マスコット専用\n・新作Tシャツ1,100円・パーカー1,320円は通常／ポージング／鳥フレンズ対応と案内\n・チャームへの適合は未確認\n・セリアのエプロン（首まわり約9.5cm・腰まわり約12.5cm）は着用できた事例がありますが、合わない服もあります\n・買う前に胴の最大周長と頭の最大周長を測り、服の開口部・内周と比べてください\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/clothes";
   }
   if(has("買える","どこ","購入","販売","在庫")){
     return "今後の予定を先にまとめます（在庫は販売元の最新表示を確認してください）。\n・12/15以降：ひつじフレンズ販売予定（各1,980円）\n・12/16〜20：文具女子博マリモクラフトブースで特別販売（各日ごくわずか）\n・12/24 17:00：HAPiNS限定カラー予約開始予定\n・12月：C-pla限定ふわふわ巾着発売予定\n・受付終了：ポージング12月予約、イオン限定ひじき予約\n[PR] 購入先の探し方はガイド記事へ\n"+BLOG_URL;
   }
 
   if(has("誕生日")){
-    return "公式SNSで確認できる誕生日は8種です（2026-12-14確認）。\n・おもち 10月10日／きなこ 7月5日／みたらし 3月4日／ごまきち 11月5日\n・おこめ 8月18日／こむぎ 9月23日／おそば 10月8日／くろまめ 9月6日\n・限定カラーやフレンズの誕生日は未確認です";
+    return "公式SNSで確認できる誕生日は8種です（2026-12-14確認）。\n・おもち 10月10日／きなこ 7月5日／みたらし 3月4日／ごまきち 11月5日\n・おこめ 8月18日／こむぎ 9月23日／おそば 10月8日／くろまめ 9月6日\n・限定カラーやフレンズの誕生日は未確認です\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/characters";
   }
   if(has("人気","ランキング")){
     return "公式の人気ランキングは確認できていません。\n・目安として、ヴィレヴァン公式オンラインのお気に入り登録数（2026-11-19時点）ではきなこ578人、おもち383人、みたらし244人と紹介されています\n・販売数ではないため、人気の断定には使えません";
   }
   if(has("偽物","正規品","類似品","タグ","品番","初期ロット")){
-    return "正規品の確認は、見た目だけでなく販売経路とタグで判断してください。\n・メーカーFAQでは、公式通販と、Amazonで販売元・出荷元の両方がAmazon.co.jpの商品が正規商品と案内されています\n・他店購入でも、りぶはあとのタグ確認が案内されています\n・タグや品番だけでは真正性を保証できません\n・初期ロットの見分け方は公式情報では未確認です\n詳しくはサイトの「正規品の見分け方」を見てください。";
+    return "正規品の確認は、見た目だけでなく販売経路とタグで判断してください。\n・メーカーFAQでは、公式通販と、Amazonで販売元・出荷元の両方がAmazon.co.jpの商品が正規商品と案内されています\n・他店購入でも、りぶはあとのタグ確認が案内されています\n・タグや品番だけでは真正性を保証できません\n・初期ロットの見分け方は公式情報では未確認です\n詳しくは正規品の見分け方のページを見てください。\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/authentic";
   }
   if(has("相場","フリマ","メルカリ","高額","転売")){
-    return "相場は出品価格と成約価格を分けて見てください（2026-12-14確認）。\n・通常マスコットの定価は1,760円、公式通販1点の送料込み目安は2,530円（沖縄以外）\n・2026-12-01確認のメルカリ出品例では通常色2,700〜3,550円、限定色13,980〜14,000円がありましたが、成約価格ではありません\n・買う前に販売元、送料、状態、タグを確認してください";
+    return "相場は出品価格と成約価格を分けて見てください（2026-12-14確認）。\n・通常マスコットの定価は1,760円、公式通販1点の送料込み目安は2,530円（沖縄以外）\n・2026-12-01確認のメルカリ出品例では通常色2,700〜3,550円、限定色13,980〜14,000円がありましたが、成約価格ではありません\n・買う前に販売元、送料、状態、タグを確認してください\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/price";
   }
   if(has("違い","比較","選び方","プレゼント","贈り物")){
-    return "タイプの違いです。\n・マスコット：1,760円、W6×D5.5×H10cm、チェーンなし、洗濯不可。握る・飾る向き\n・チャーム：1,320円、W5.5×D4×H8cm、チェーンあり、手洗い。付けて持ち歩く向き\n・ポージング：3,080円、骨パーツ入りで姿勢を変えられる。撮影向き\n・フレンズ：各1,980円。ひつじ3種・鳥9種\nプレゼントなら、持ち歩く相手にはチャーム、写真好きにはポージングが候補です。";
+    return "タイプの違いです。\n・マスコット：1,760円、W6×D5.5×H10cm、チェーンなし、洗濯不可。握る・飾る向き\n・チャーム：1,320円、W5.5×D4×H8cm、チェーンあり、手洗い。付けて持ち歩く向き\n・ポージング：3,080円、骨パーツ入りで姿勢を変えられる。撮影向き\n・フレンズ：各1,980円。ひつじ3種・鳥9種\nプレゼントなら、持ち歩く相手にはチャーム、写真好きにはポージングが候補です。\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/types";
   }
   if(has("持ち運び","収納","ポーチ","ケース","飾り方","飾る")){
-    return "持ち運び・収納の目安です。\n・マスコット本体はW6×D5.5×H10cm。ケースは内寸で幅・奥行き・高さとも本体より余裕があるものを選んでください\n・外寸90×60×130mm級のボックスポーチは1匹向けの実例として紹介されていますが、内寸は商品ごとに未確認です\n・汚れ防止には透明ケースやポーチが便利です\n・洗濯不可のマスコットは、直接置く場所の汚れにも注意してください";
+    return "持ち運び・収納の目安です。\n・マスコット本体はW6×D5.5×H10cm。ケースは内寸で幅・奥行き・高さとも本体より余裕があるものを選んでください\n・外寸90×60×130mm級のボックスポーチは1匹向けの実例として紹介されていますが、内寸は商品ごとに未確認です\n・汚れ防止には透明ケースやポーチが便利です\n・洗濯不可のマスコットは、直接置く場所の汚れにも注意してください\nhttps://hamunigiri-daihyakka.taku19880210.workers.dev/guides/carry";
   }
   const hit=products.find(p=>q.includes(p.character.toLowerCase())||q.includes(p.name.toLowerCase()));
   if(hit) return line(hit)+`\n${hit.description}\n出典：${hit.source}／確認日：${hit.checkedAt}`;
