@@ -1,0 +1,31 @@
+# はむにぎり大百科 Cloudflare構成（無料枠前提）
+# デプロイ前に docs/cloudflare-setup.md の手順でIDを置き換えること。
+# IDがプレースホルダのままだと wrangler deploy は失敗する。
+
+name = "hamunigiri-daihyakka"
+compatibility_date = "2026-12-14"
+
+# Cloudflare Pages（サイト公開）
+# GitHub連携でデプロイする場合はダッシュボード側の設定が優先される。
+# Build command: （空欄） / Build output directory: .
+pages_build_output_dir = "."
+
+# Workers AI（AI回答エンジン）
+[ai]
+binding = "AI"
+
+# D1 Database（商品・店舗情報）
+# 作成: npx wrangler d1 create hamunigiri-db
+# 実行後に表示される database_id をここに貼る。
+[[d1_databases]]
+binding = "DB"
+database_name = "hamunigiri-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# R2 Storage（画像保存）
+# 作成: npx wrangler r2 bucket create hamunigiri-images
+# R2は無料枠内でも支払い方法の登録が必要な場合がある。未登録ならこのブロックを削除してよい
+# （画像はリポジトリ内 images/products/ のまま配信される）。
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "hamunigiri-images"

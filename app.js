@@ -10,7 +10,7 @@ const searchInput = document.getElementById("searchInput");
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261214e";
+const DATA_VERSION="20261214f";
 async function fetchJson(path){
   const res=await fetch(path+"?v="+DATA_VERSION,{cache:"no-cache"});
   if(!res.ok) throw new Error(path+" "+res.status);
@@ -166,10 +166,22 @@ function initChat(){
   box.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>ask(b.textContent)));
   addMsg("こんにちは。はむにぎりAIです。種類・定価・発売予定・買える場所・トリミング・ぬい服について、データベースにある情報だけで答えます。","ai");
 }
-function ask(text){
+async function ask(text){
   const t=text.trim(); if(!t) return;
   addMsg(t,"user");
-  setTimeout(()=>addMsg(answer(t),"ai"),250);
+  // Cloudflare Pagesでは /api/chat（Workers AI）を優先。GitHub Pages等で失敗したらルールベースへ。
+  try{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),15000);
+    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:t}),signal:ctrl.signal});
+    clearTimeout(timer);
+    if(!res.ok) throw new Error("api "+res.status);
+    const data=await res.json();
+    if(!data.answer) throw new Error("no answer");
+    addMsg(data.answer,"ai");
+  }catch(_){
+    addMsg(answer(t),"ai");
+  }
 }
 document.getElementById("chatForm").addEventListener("submit",e=>{
   e.preventDefault();
