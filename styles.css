@@ -114,3 +114,28 @@ nav a{padding:10px 2px}
 .color-chip{z-index:2}
 .tag-color{display:inline-flex;align-items:center;gap:5px;max-width:100%;overflow-wrap:anywhere;text-align:left}
 .tag-dot{width:10px;height:10px;border-radius:50%;border:1px solid #0002;flex:none}
+
+/* --- トリミング項目強化 2026-12-14 --- */
+.care-card h4{margin:22px 0 10px;font-size:15px}
+.care-lead{font-size:13px;color:#5f5549}
+.care-note{font-size:11px;color:var(--muted);margin-top:6px}
+.care-tools,.care-warn,.care-styles{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.care-tools li,.care-styles li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
+.care-tools b,.care-styles b{display:block;margin-bottom:2px}
+.care-tools span,.care-styles span{font-size:12px;color:var(--muted)}
+.care-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.care-steps li{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.care-steps img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.care-steps b{font-size:14px}
+.care-steps p{font-size:13px;color:#5f5549;margin:4px 0 0}
+.care-warn li{font-size:13px;color:#5f5549;background:#fff8ec;border:1px solid #ecd9b8;border-radius:12px;padding:12px 14px}
+.care-figure{margin:0 0 12px}
+.care-figure img{width:100%;border-radius:14px;display:block}
+.care-figure figcaption{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.care-source{font-size:11px;color:var(--muted);margin-top:18px;line-height:1.8}
+.care-source a{color:#78664f;font-weight:700}
+@media(max-width:700px){
+  .care-steps li{grid-template-columns:1fr}
+  .care-steps img{aspect-ratio:16/10}
+  .care-card{padding:16px}
+}
