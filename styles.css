@@ -98,3 +98,14 @@ nav a{padding:10px 2px}
 .breadcrumb{font-size:12px;color:var(--muted)}
 .breadcrumb a{color:#78664f}
 .related a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;color:var(--ink);text-decoration:none}
+
+/* --- 第3段階 収益化改善：購入導線 --- */
+.purchase-box{border:1px solid var(--line);background:#fffdf9;border-radius:14px;padding:16px;margin:16px 0}
+.purchase-summary{font-size:14px;margin:0 0 12px}
+.purchase-summary b{font-size:18px}
+.buy-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:14px 18px;border-radius:12px;background:#78664f;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none;box-sizing:border-box}
+.buy-button:hover{background:#66563f}
+.blog-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;border-radius:12px;border:1px solid #78664f;background:#fff;color:#66563f;font-size:14px;font-weight:800;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:10px}
+.purchase-box .buy-button + .blog-button{margin-top:10px}
+.purchase-note{font-size:11px;color:var(--muted);margin:10px 0 0}
+.purchase-thumb{margin:14px 0 0;font-size:11px;color:var(--muted)}

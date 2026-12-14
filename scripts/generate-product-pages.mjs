@@ -23,6 +23,27 @@ const yen = (n) => (n == null? "価格未確認": `${Number(n).toLocaleString("j
 const val = (v) => (v == null || v === ""? "未確認": v);
 const canonical = (p) => `${SITE}/products/${p.id}`;
 
+
+// 第3段階：購入導線。ブログ記事内の実在アンカーのみ使用（2026-12-14確認）
+const BLOG_GUIDES = {
+mascot: { anchor: "#種類とメーカー表示価格", label: "[PR] 種類とメーカー表示価格の比較はガイド記事へ" },
+charm: { anchor: "#種類とメーカー表示価格", label: "[PR] 種類とメーカー表示価格の比較はガイド記事へ" },
+posing: { anchor: "#種類とメーカー表示価格", label: "[PR] 種類とメーカー表示価格の比較はガイド記事へ" },
+friends: { anchor: "#買える場所と発売予定", label: "[PR] 買える場所と発売予定はガイド記事へ" },
+limited: { anchor: "#買える場所と発売予定", label: "[PR] 買える場所と発売予定はガイド記事へ" },
+wear: { anchor: "#お手入れとトリミング", label: "[PR] お手入れとトリミングはガイド記事へ" },
+};
+function purchaseBox(p) {
+const g = BLOG_GUIDES[p.category] || { anchor: "", label: "[PR] 購入先の探し方はガイド記事へ" };
+return `<div class="purchase-box">
+<p class="purchase-summary">価格：<b>${yen(p.price)}</b>${p.price != null ? "（メーカー表示価格・税込）" : ""}<br>販売状況：${esc(val(p.status))}（確認日：${esc(val(p.checkedAt))}）</p>
+${p.affiliateUrl ? `<a class="buy-button" href="${esc(p.affiliateUrl)}" target="_blank" rel="noopener sponsored" data-product-id="${esc(p.id)}" data-link-type="rakuten">[PR] 楽天市場で価格・在庫を見る</a>
+<p class="purchase-note">広告リンクです。実際の価格・在庫はリンク先で確認してください。</p>` : ""}
+<a class="blog-button" href="${BLOG_URL}${encodeURI(g.anchor)}" target="_blank" rel="noopener sponsored" data-product-id="${esc(p.id)}" data-link-type="blog">${esc(g.label)}</a>
+${p.image ? `<p class="purchase-thumb">${RAKUTEN_THUMB_NOTE}<br><a href="${esc(p.affiliateUrl || p.image)}" target="_blank" rel="noopener sponsored" data-product-id="${esc(p.id)}" data-link-type="rakuten-thumb"><img class="affiliate-thumb" src="${esc(p.image)}" alt="${esc(p.name)}の楽天販売ページ（購入導線用サムネイル）" loading="lazy" onerror="this.closest('p').remove()"></a> ${esc(p.imageNote || "画像は楽天市場の販売ページのものです。")}</p>` : ""}
+</div>`;
+}
+
 function metaDescription(p) {
 const text = `${p.name}の定価・サイズ・販売状況まとめ。価格は${yen(p.price)}、サイズは${val(p.size)}、販売状況は${val(p.status)}（${p.checkedAt}確認）。出典付きの非公式ファンサイト「はむにぎり大百科」。`;
 return text.length > 160? `${text.slice(0, 157)}…`: text;
@@ -110,7 +131,7 @@ return `<!doctype html>
 <link rel="icon" type="image/png" href="../images/favicon-192.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 ${jsonLd(p)}
-<link rel="stylesheet" href="../styles.css?v=20261214j">
+<link rel="stylesheet" href="../styles.css?v=20261214k">
 </head>
 <body>
 <header class="site-header">
@@ -131,11 +152,11 @@ ${jsonLd(p)}
 <span class="tag">${esc(p.categoryLabel)}</span>
 <h1>${esc(p.name)}</h1>
 <p>${esc(p.description)}</p>
+${purchaseBox(p)}
 <table class="detail-table">
 ${rows(p)}
 </table>
-${p.url? ` <p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商品ページを見る →</a></p>\n`: ""}${officialSource && officialSource!== p.url? ` <p><a href="${esc(officialSource)}" target="_blank" rel="noopener">公式画像の出典ページを見る →</a>（公式画像は利用許可の確認が取れるまで掲載していません）</p>\n`: ""}${p.affiliateUrl? ` <p>[PR] <a href="${esc(p.affiliateUrl)}" target="_blank" rel="noopener sponsored">楽天市場の販売ページを見る →</a>（広告リンク。価格・在庫はリンク先で確認してください）</p>\n`: ""}${p.image? ` <p class="meta">${RAKUTEN_THUMB_NOTE}<br><a href="${esc(p.affiliateUrl || p.image)}" target="_blank" rel="noopener sponsored"><img class="affiliate-thumb" src="${esc(p.image)}" alt="${esc(p.name)}の楽天販売ページ（購入導線用サムネイル）" loading="lazy" onerror="this.closest('p').remove()"></a> ${esc(p.imageNote || "画像は楽天市場の販売ページのものです。")}</p>\n`: ""} <p>[PR] 購入先の探し方は<a href="${BLOG_URL}" target="_blank" rel="noopener sponsored">ガイド記事</a>にまとめています。</p>
-<div class="share-row">
+${p.url? ` <p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商品ページを見る →</a></p>\n`: ""}${officialSource && officialSource!== p.url? ` <p><a href="${esc(officialSource)}" target="_blank" rel="noopener">公式画像の出典ページを見る →</a>（公式画像は利用許可の確認が取れるまで掲載していません）</p>\n`: ""}<div class="share-row">
 <span>共有：</span>
 <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&amp;url=${encodeURIComponent(url)}" target="_blank" rel="noopener">Xで共有</a>
 <a href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}" target="_blank" rel="noopener">LINEで共有</a>
