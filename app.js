@@ -10,7 +10,7 @@ const searchInput = document.getElementById("searchInput");
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261214g";
+const DATA_VERSION="20261214h";
 async function fetchJson(path){
   const res=await fetch(path+"?v="+DATA_VERSION,{cache:"no-cache"});
   if(!res.ok) throw new Error(path+" "+res.status);
@@ -35,7 +35,7 @@ function render(){
   const q=(searchInput.value||"").trim().toLowerCase();
   const filtered=products.filter(p=>{
     const okCat=currentFilter==="all"||p.category===currentFilter;
-    const hay=[p.name,p.character,p.description,p.categoryLabel,p.status].join(" ").toLowerCase();
+    const hay=[p.name,p.officialName,p.series,p.character,p.description,p.categoryLabel,p.status].join(" ").toLowerCase();
     return okCat && (!q || hay.includes(q));
   });
   count.textContent=filtered.length+"件";
@@ -83,6 +83,8 @@ function openDetail(id){
     <h2 id="modalTitle">${esc(p.name)}</h2>
     <p>${esc(p.description)}</p>
     <table class="detail-table">
+      <tr><th>正式な商品名</th><td>${esc(p.officialName||"未確認")}</td></tr>
+      <tr><th>シリーズ</th><td>${esc(p.series||"未確認")}</td></tr>
       <tr><th>価格</th><td>${yen(p.price)}${p.price!=null?"（メーカー表示価格・税込）":""}</td></tr>
       <tr><th>販売元</th><td>${esc(p.seller||"未確認")}</td></tr>
       <tr><th>サイズ</th><td>${esc(p.size)}</td></tr>
