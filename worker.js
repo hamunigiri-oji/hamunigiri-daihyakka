@@ -184,7 +184,10 @@ const scored = allProducts.map((p) => {
 const hay = [p.name, p.character, p.category_label, p.categoryLabel, p.status, p.seller, p.description].join(" ").toLowerCase();
 let score = 0;
 for (const w of hay.split(/[\s・／（）、,]+/)) { if (w.length >= 2 && q.includes(w)) score += w.length; }
-if (/買える|どこ|購入|販売|在庫|予約/.test(q) && /予定|受付|販売/.test(p.status || "")) score += 3;
+if (/買える|どこ|購入|販売|在庫|予約/.test(q)) {
+if (/品切れ|売り切れ|在庫切れ|受付終了|販売は終了/.test(p.status || "")) score -= 5;
+else if (/予定|受付|販売/.test(p.status || "")) score += 5;
+}
 return { p, score };
 }).sort((a, b) => b.score - a.score);
 const products = (scored.some((x) => x.score > 0) ? scored.filter((x) => x.score > 0) : scored).slice(0, 14).map((x) => x.p);
