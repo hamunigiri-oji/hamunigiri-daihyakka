@@ -10,7 +10,7 @@ const searchInput = document.getElementById("searchInput");
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261214f";
+const DATA_VERSION="20261214g";
 async function fetchJson(path){
   const res=await fetch(path+"?v="+DATA_VERSION,{cache:"no-cache"});
   if(!res.ok) throw new Error(path+" "+res.status);
@@ -41,14 +41,14 @@ function render(){
   count.textContent=filtered.length+"件";
   grid.innerHTML=filtered.map(p=>`
     <button class="product-card" data-id="${esc(p.id)}" aria-label="${esc(p.name)}の詳細">
-      <span class="product-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)">${p.illustration?`<img class="product-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" loading="lazy" onerror="this.remove()"><span class="illust-badge">代替イラスト</span>`:p.image?`<img class="product-img" src="${esc(p.image)}" alt="${esc(p.name)}（販売ページの画像）" loading="lazy" onerror="this.remove()"><span class="pr-badge">PR</span>`:`${esc(p.symbol||"♡")}<span class="color-chip" style="background:${esc(p.color||"#fff")}"></span>`}</span>
+      <span class="product-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)"><span class="art-fallback" aria-hidden="true">${esc(p.symbol||"♡")}</span>${p.illustration?`<img class="product-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><span class="illust-badge">代替イラスト</span>`:`<span class="color-chip" style="background:${esc(p.color||"#fff")}"></span>`}</span>
       <span class="product-info" style="display:block">
         <span class="tag">${esc(p.categoryLabel)}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.description)}</p>
         <span class="price">${yen(p.price)}</span>
         <span class="meta"> ／ ${esc(p.size)} ／ ${esc(p.status)}</span>
-        <span class="meta" style="display:block">販売元：${esc(p.seller||"未確認")}</span>
+        <span class="meta" style="display:block">カラー：${esc(p.character||"未確認")} ／ 販売元：${esc(p.seller||"未確認")}</span>
       </span>
     </button>`).join("");
   empty.hidden=filtered.length>0;
@@ -76,7 +76,7 @@ function openDetail(id){
   const p=products.find(x=>x.id===id); if(!p) return;
   const related=(p.related||[]).map(r=>products.find(x=>x.id===r)).filter(Boolean);
   document.getElementById("modalBody").innerHTML=`
-    <div class="detail-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)">${p.illustration?`<img class="detail-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" onerror="this.remove()"><span class="illust-badge">代替イラスト</span>`:p.image?`<img class="detail-img" src="${esc(p.image)}" alt="${esc(p.name)}（販売ページの画像）" onerror="this.remove()"><span class="pr-badge">PR</span>`:`${esc(p.symbol||"♡")}`}</div>
+    <div class="detail-art" style="background:linear-gradient(135deg,${esc(p.color||"#f3eadc")},#e2e8dc)"><span class="art-fallback" aria-hidden="true">${esc(p.symbol||"♡")}</span>${p.illustration?`<img class="detail-img" src="${esc(p.illustration)}" alt="${esc(p.name)}の代替イラスト" onerror="this.nextElementSibling.remove();this.remove()"><span class="illust-badge">代替イラスト</span>`:""}</div>
     ${p.illustration?`<p class="meta">代替イラスト（実物写真ではありません）。色や形はイメージです。</p>`:""}
     ${p.image?`<p class="meta">[PR] 販売ページの画像：<a href="${esc(p.affiliateUrl||p.image)}" target="_blank" rel="noopener sponsored"><img class="affiliate-thumb" src="${esc(p.image)}" alt="${esc(p.name)}（販売ページの画像）" loading="lazy" onerror="this.closest('p').remove()"></a> ${esc(p.imageNote||"画像は販売ページのものです。")}</p>`:""}
     <span class="tag">${esc(p.categoryLabel)}</span>
@@ -90,6 +90,11 @@ function openDetail(id){
       <tr><th>発売・出荷</th><td>${esc(p.release)}</td></tr>
       <tr><th>出典</th><td>${esc(p.source)}</td></tr>
       <tr><th>確認日</th><td>${esc(p.checkedAt)}</td></tr>
+      <tr><th>カラー</th><td>${esc(p.character||"未確認")}</td></tr>
+      <tr><th>メイン画像</th><td>${esc(p.imageInfo?.kind||"代替イラスト（実物写真ではありません）")}</td></tr>
+      <tr><th>公式画像の出典</th><td>${p.imageInfo?.officialSourceUrl?`<a href="${esc(p.imageInfo.officialSourceUrl)}" target="_blank" rel="noopener">公式ページで見る →</a>`:"公式画像は未発見"}</td></tr>
+      <tr><th>画像の権利者</th><td>${esc(p.imageInfo?.rightsHolder||"未確認")}</td></tr>
+      <tr><th>公式画像の利用許可</th><td>${esc(p.imageInfo?.permissionStatus||"未確認")}（確認日：${esc(p.imageInfo?.checkedAt||p.checkedAt)}）</td></tr>
     </table>
     ${p.url?`<p><a href="${esc(p.url)}" target="_blank" rel="noopener">公式商品ページを見る →</a></p>`:""}
     ${p.affiliateUrl?`<p>[PR] <a href="${esc(p.affiliateUrl)}" target="_blank" rel="noopener sponsored">楽天市場の販売ページを見る →</a>（広告リンク。価格・在庫はリンク先で確認してください）</p>`:""}
