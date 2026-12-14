@@ -2,7 +2,7 @@
 // ロジックは functions/api/chat.js（Pages Functions版）と同等。
 // D1（binding: DB）未接続時は静的JSONをアセットから読む。
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 
 const SYSTEM_PROMPT = `あなたは非公式ファンサイト「はむにぎり大百科」のAIアシスタントです。
 以下のルールを厳守してください。

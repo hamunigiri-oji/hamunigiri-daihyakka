@@ -3,7 +3,7 @@
 // D1（binding: DB）から商品・ニュースを引く。D1未接続時は静的JSONにフォールバック。
 // Workers AI未接続時は 503 を返し、フロントがルールベース回答にフォールバックする。
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 
 const SYSTEM_PROMPT = `あなたは非公式ファンサイト「はむにぎり大百科」のAIアシスタントです。
 以下のルールを厳守してください。
