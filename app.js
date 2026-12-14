@@ -10,13 +10,27 @@ const searchInput = document.getElementById("searchInput");
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-async function load(){
-  try{
-    const [p,n] = await Promise.all([fetch("data/products.json"), fetch("data/news.json")]);
-    products = await p.json(); news = await n.json();
-  }catch(e){ products=[]; news=[]; }
-  render(); renderNews(); initChat(); openFromHash();
+const DATA_VERSION="20261214b";
+async function fetchJson(path){
+  const res=await fetch(path+"?v="+DATA_VERSION,{cache:"no-cache"});
+  if(!res.ok) throw new Error(path+" "+res.status);
+  return res.json();
 }
+let chatReady=false;
+async function load(){
+  const err=document.getElementById("loadError");
+  err.hidden=true;
+  count.textContent="読み込み中…";
+  // 商品とニュースは分離して読む（片方の失敗で図鑑を巻き込まない）
+  const [pr,nr]=await Promise.allSettled([fetchJson("data/products.json"),fetchJson("data/news.json")]);
+  if(pr.status==="fulfilled"&&Array.isArray(pr.value)){products=pr.value;}
+  else{products=[];err.hidden=false;}
+  news=(nr.status==="fulfilled"&&Array.isArray(nr.value))?nr.value:[];
+  render(); renderNews();
+  if(!chatReady){initChat();chatReady=true;}
+  openFromHash();
+}
+document.getElementById("retryLoad").addEventListener("click",load);
 function render(){
   const q=(searchInput.value||"").trim().toLowerCase();
   const filtered=products.filter(p=>{
@@ -34,6 +48,7 @@ function render(){
         <p>${esc(p.description)}</p>
         <span class="price">${yen(p.price)}</span>
         <span class="meta"> ／ ${esc(p.size)} ／ ${esc(p.status)}</span>
+        <span class="meta" style="display:block">販売元：${esc(p.seller||"未確認")}</span>
       </span>
     </button>`).join("");
   empty.hidden=filtered.length>0;
@@ -67,6 +82,7 @@ function openDetail(id){
     <p>${esc(p.description)}</p>
     <table class="detail-table">
       <tr><th>価格</th><td>${yen(p.price)}${p.price!=null?"（メーカー表示価格・税込）":""}</td></tr>
+      <tr><th>販売元</th><td>${esc(p.seller||"未確認")}</td></tr>
       <tr><th>サイズ</th><td>${esc(p.size)}</td></tr>
       <tr><th>販売状況</th><td>${esc(p.status)}</td></tr>
       <tr><th>発売・出荷</th><td>${esc(p.release)}</td></tr>

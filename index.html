@@ -15,7 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"はむにぎり大百科","url":"https://hamunigiri-oji.github.io/hamunigiri-daihyakka/","inLanguage":"ja","description":"はむにぎりの種類・定価・買える場所・発売予定・ぬい服をまとめた非公式ファンサイト。"}
 </script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261214b">
 </head>
 <body>
 <header class="site-header">
@@ -69,7 +69,7 @@
   <section class="section" id="database">
     <div class="section-heading">
       <div><p class="eyebrow">DATABASE</p><h2>図鑑：商品・キャラクターを探す</h2><p>カードをタップすると詳細と関連商品が見られます。価格はメーカー表示価格、確認日2026年12月14日。</p></div>
-      <span class="count" id="resultCount">0件</span>
+      <span class="count" id="resultCount">読み込み中…</span>
     </div>
     <div class="filters" role="group" aria-label="カテゴリー絞り込み">
       <button class="filter active" data-filter="all">すべて</button>
@@ -80,8 +80,10 @@
       <button class="filter" data-filter="limited">限定カラー</button>
       <button class="filter" data-filter="wear">ぬい服</button>
     </div>
-    <div class="product-grid" id="productGrid"></div>
+    <div class="product-grid" id="productGrid"><p class="empty-note" id="loadingNote">図鑑を読み込んでいます…</p></div>
     <p class="empty-note" id="emptyNote" hidden>該当する商品がありません。キーワードを変えてみてください。</p>
+    <p class="empty-note" id="loadError" hidden>図鑑データの読み込みに失敗しました。通信環境を確認して、<button type="button" id="retryLoad" class="text-link as-button">もう一度読み込む</button></p>
+    <noscript><p class="empty-note">図鑑の表示にはJavaScriptが必要です。ブラウザ設定でJavaScriptを有効にしてください。</p></noscript>
   </section>
 
   <section class="section" id="news">
@@ -153,6 +155,6 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261214b"></script>
 </body>
 </html>
