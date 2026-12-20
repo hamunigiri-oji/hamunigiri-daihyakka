@@ -13,7 +13,7 @@ function fold(v){return String(v??"").toLowerCase().replace(/[\u30a1-\u30f6]/g,c
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function yen(n){return n == null ? "価格未確認" : n.toLocaleString("ja-JP") + "円";}
 
-const DATA_VERSION="20261219a";
+const DATA_VERSION="20261220a";
 const ILLUST_NOTE="代替イラスト（実物写真ではありません）。色や形はイメージです。";
 const RAKUTEN_THUMB_NOTE="[PR] このサムネイルは楽天アフィリエイト（もしも経由）の購入導線用であり、個別商品のメイン画像ではありません。";
 

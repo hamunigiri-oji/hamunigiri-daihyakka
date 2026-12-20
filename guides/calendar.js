@@ -1,7 +1,7 @@
 // 販売カレンダー：data/news.json を読み、受付中／予定／終了の順に表示する。
 (function(){
   var esc=function(v){return String(v??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
-  fetch("../data/news.json?v=20261219a",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(news){
+  fetch("../data/news.json?v=20261220a",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(news){
     var order={"受付中":0,"予定":1,"終了":2};
     var sorted=news.slice().sort(function(a,b){return ((order[a.status]??1)-(order[b.status]??1))||String(a.sort||a.date).localeCompare(String(b.sort||b.date));});
     document.getElementById("newsList").innerHTML=sorted.map(function(n){
