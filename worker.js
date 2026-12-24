@@ -6,7 +6,7 @@
 
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 // 静的JSONを更新したらこの版数を上げる。D1側の版数と違えば静的JSONで上書き同期する。
-const DATA_VERSION = "20261223a";
+const DATA_VERSION = "20261224a";
 
 const SYSTEM_PROMPT = `あなたは非公式ファンサイト「はむにぎり大百科」のAIアシスタントです。
 以下のルールを厳守してください。
